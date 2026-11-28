@@ -6,6 +6,6 @@ export default defineConfig({
     environment: 'node',
     // Standart forks/threads pool'i bu muhitda (Windows, Node 24) test faylini yuklay olmaydi
     pool: 'vmThreads',
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'middleware.test.js'],
   },
 });

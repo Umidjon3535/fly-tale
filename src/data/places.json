@@ -4345,5 +4345,500 @@
       "adriatic",
       "walls"
     ]
+  },
+  {
+    "hours": null,
+    "price": null,
+    "id": "kalta-minor",
+    "country": "UZ",
+    "city": {
+      "uz": "Xiva",
+      "ru": "Хива",
+      "en": "Khiva"
+    },
+    "lat": 41.3784,
+    "lng": 60.3588,
+    "category": "historic",
+    "unesco": true,
+    "name": {
+      "uz": "Kalta Minor",
+      "ru": "Кальта-Минор",
+      "en": "Kalta Minor"
+    },
+    "era": {
+      "uz": "1851–1855 (tugallanmagan)",
+      "ru": "1851–1855 (не достроен)",
+      "en": "1851–1855 (unfinished)"
+    },
+    "years": [
+      1851,
+      1855
+    ],
+    "short": {
+      "uz": "Ichan qal’adagi yo‘g‘on, kalta minora — butunlay sirlangan koshinlar bilan qoplangan va Xivaning ramziga aylangan.",
+      "ru": "Толстый короткий минарет в Ичан-Кале, целиком покрытый глазурованной плиткой, — символ Хивы.",
+      "en": "A stout, short minaret in Itchan Kala, entirely covered in glazed tiles — a symbol of Khiva."
+    },
+    "history": {
+      "uz": "Minorani Xiva xoni Muhammad Aminxon qurdira boshlagan va u O‘rta Osiyodagi eng baland minora bo‘lishi rejalashtirilgan. 1855-yilda xon halok bo‘lgach, qurilish to‘xtab qolgan. Shuning uchun u «Kalta Minor», ya’ni «kalta minora» deb ataladi. Minora Ichan qal’a tarkibida UNESCO Jahon merosi ro‘yxatiga kiritilgan.",
+      "ru": "Минарет начал строить хивинский хан Мухаммад Амин-хан; он должен был стать самым высоким в Средней Азии. После гибели хана в 1855 году строительство остановилось, поэтому его называют «Кальта-Минор» — «короткий минарет». Входит в список Всемирного наследия ЮНЕСКО в составе Ичан-Калы.",
+      "en": "The minaret was begun by Muhammad Amin Khan of Khiva and was meant to be the tallest in Central Asia. After the khan was killed in 1855, construction stopped — hence the name Kalta Minor, “the short minaret”. It is a UNESCO World Heritage site as part of Itchan Kala."
+    },
+    "facts": [
+      {
+        "uz": "Minora poydevordan tepasigacha rangli sirlangan g‘isht va koshinlar bilan qoplangan — bu O‘rta Osiyo minoralari orasida kamdan-kam uchraydi.",
+        "ru": "Минарет от основания до верха покрыт цветным глазурованным кирпичом и плиткой — редкость для минаретов Средней Азии.",
+        "en": "It is covered from base to top in coloured glazed brick and tiles — rare among Central Asian minarets."
+      },
+      {
+        "uz": "U Muhammad Aminxon madrasasi yonida, Ichan qal’aning g‘arbiy darvozasiga yaqin joyda turadi.",
+        "ru": "Стоит рядом с медресе Мухаммад Амин-хана, недалеко от западных ворот Ичан-Калы.",
+        "en": "It stands next to the Muhammad Amin Khan madrasa, near the western gate of Itchan Kala."
+      },
+      {
+        "uz": "Tugallanmagan bo‘lsa ham, minora Xivaning eng ko‘p suratga olinadigan joyidir.",
+        "ru": "Несмотря на незавершённость, это самое фотографируемое место Хивы.",
+        "en": "Despite being unfinished, it is the most photographed sight in Khiva."
+      }
+    ],
+    "bestSeason": {
+      "uz": "Aprel–may va sentabr–oktabr (yozda juda issiq)",
+      "ru": "Апрель–май и сентябрь–октябрь (летом очень жарко)",
+      "en": "April–May and September–October (summers are very hot)"
+    },
+    "airport": "UGC",
+    "wikimediaQuery": "Kalta Minor Khiva",
+    "tags": [
+      "khiva",
+      "minaret",
+      "xiva",
+      "itchan kala",
+      "хива"
+    ]
+  },
+  {
+    "hours": null,
+    "price": null,
+    "id": "sitorai-mohi-xosa",
+    "country": "UZ",
+    "city": {
+      "uz": "Buxoro",
+      "ru": "Бухара",
+      "en": "Bukhara"
+    },
+    "lat": 39.8105,
+    "lng": 64.4386,
+    "category": "museum",
+    "unesco": false,
+    "name": {
+      "uz": "Sitorai Mohi-Xosa saroyi",
+      "ru": "Дворец Ситораи Мохи-Хоса",
+      "en": "Sitorai Mokhi-Khosa Palace"
+    },
+    "era": {
+      "uz": "XIX asr oxiri – 1918",
+      "ru": "конец XIX в. – 1918",
+      "en": "Late 19th century – 1918"
+    },
+    "years": [
+      1890,
+      1918
+    ],
+    "short": {
+      "uz": "Buxoro amirlarining shahar tashqarisidagi yozgi saroyi — Yevropa va mahalliy me’morchilik uslublari qorishmasi.",
+      "ru": "Загородный летний дворец бухарских эмиров — смесь европейского и местного архитектурных стилей.",
+      "en": "The suburban summer palace of the emirs of Bukhara — a blend of European and local architectural styles."
+    },
+    "history": {
+      "uz": "Saroy Buxoro shahridan bir necha kilometr shimolda joylashgan. Uning asosiy binosi so‘nggi Buxoro amiri Olimxon davrida qurilgan, bunda rus muhandislari va mahalliy ustalar birga ishlagan. 1920-yilda amirlik tugatilgach, saroy muzeyga aylantirilgan. Hozir unda amaliy san’at buyumlari, kashtalar va saroy jihozlari namoyish etiladi.",
+      "ru": "Дворец расположен в нескольких километрах к северу от Бухары. Основное здание построено при последнем бухарском эмире Алим-хане — над ним работали русские инженеры и местные мастера. После падения эмирата в 1920 году дворец стал музеем; сейчас здесь представлены предметы прикладного искусства, сюзане и убранство дворца.",
+      "en": "The palace lies a few kilometres north of Bukhara. Its main building was erected under Alim Khan, the last emir of Bukhara, with Russian engineers working alongside local craftsmen. After the emirate fell in 1920 it became a museum; today it displays applied arts, suzani embroidery and palace furnishings."
+    },
+    "facts": [
+      {
+        "uz": "Nomi «Oyga o‘xshash yulduzlar saroyi» deb tarjima qilinadi.",
+        "ru": "Название переводится как «Дворец, подобный звёздам и луне».",
+        "en": "Its name is usually translated as “Palace of the Moon-like Stars”."
+      },
+      {
+        "uz": "Oq zalda bezakli ganch o‘ymakorligi va oynalar bilan ishlangan devorlar bor.",
+        "ru": "В Белом зале стены украшены резным ганчем и зеркалами.",
+        "en": "The White Hall has walls decorated with carved ganch plaster and mirrors."
+      },
+      {
+        "uz": "Saroy bog‘ida tovuslar erkin yuradi.",
+        "ru": "В саду дворца свободно гуляют павлины.",
+        "en": "Peacocks roam freely in the palace garden."
+      }
+    ],
+    "bestSeason": {
+      "uz": "Aprel–may va sentabr–oktabr",
+      "ru": "Апрель–май и сентябрь–октябрь",
+      "en": "April–May and September–October"
+    },
+    "airport": "BHK",
+    "wikimediaQuery": "Sitorai Mohi Hosa palace Bukhara",
+    "tags": [
+      "bukhara",
+      "buxoro",
+      "palace",
+      "emir",
+      "бухара",
+      "дворец"
+    ]
+  },
+  {
+    "hours": null,
+    "price": null,
+    "id": "fayaz-tepa",
+    "country": "UZ",
+    "city": {
+      "uz": "Termiz",
+      "ru": "Термез",
+      "en": "Termez"
+    },
+    "lat": 37.26,
+    "lng": 67.18,
+    "category": "religious",
+    "unesco": false,
+    "name": {
+      "uz": "Fayoztepa buddaviylik ibodatxonasi",
+      "ru": "Буддийский монастырь Фаяз-Тепа",
+      "en": "Fayaz Tepa Buddhist Monastery"
+    },
+    "era": {
+      "uz": "I–III asrlar (Kushon davri)",
+      "ru": "I–III века (Кушанская эпоха)",
+      "en": "1st–3rd centuries AD (Kushan era)"
+    },
+    "years": [
+      1,
+      300
+    ],
+    "short": {
+      "uz": "Qadimgi Termiz yaqinidagi buddaviylik monastiri xarobalari — O‘zbekistonda buddaviylik tarqalganining yorqin guvohi.",
+      "ru": "Руины буддийского монастыря у Старого Термеза — яркое свидетельство распространения буддизма на территории Узбекистана.",
+      "en": "Ruins of a Buddhist monastery near Old Termez — vivid evidence that Buddhism once flourished in what is now Uzbekistan."
+    },
+    "history": {
+      "uz": "Kushon imperiyasi davrida Amudaryo bo‘yidagi Termiz buddaviylikning muhim markazi bo‘lgan. Fayoztepa majmuasi monaxlar yashaydigan hujralar, ibodat zali va stupadan iborat. XX asrda olib borilgan arxeologik qazishmalar natijasida ochilgan. Bu yerdan topilgan «Budda va ikki rohib» haykali O‘zbekiston tarixi davlat muzeyida saqlanadi.",
+      "ru": "В Кушанскую эпоху Термез на Амударье был важным центром буддизма. Комплекс Фаяз-Тепа включает кельи монахов, молельный зал и ступу. Он был открыт в ходе археологических раскопок XX века. Найденная здесь скульптура «Будда с двумя монахами» хранится в Государственном музее истории Узбекистана.",
+      "en": "In the Kushan era, Termez on the Amu Darya was an important Buddhist centre. The Fayaz Tepa complex consists of monks' cells, a prayer hall and a stupa. It was uncovered by archaeological excavations in the 20th century. The sculpture “Buddha with two monks” found here is kept in the State Museum of History of Uzbekistan."
+    },
+    "facts": [
+      {
+        "uz": "Termiz Buyuk Ipak yo‘lining Hindiston va Baqtriyaga olib boruvchi tarmog‘ida joylashgan.",
+        "ru": "Термез лежал на ответвлении Великого шёлкового пути, ведущем в Бактрию и Индию.",
+        "en": "Termez lay on the branch of the Silk Road leading to Bactria and India."
+      },
+      {
+        "uz": "Yaqin atrofda Qoratepa kabi boshqa buddaviylik yodgorliklari ham bor.",
+        "ru": "Неподалёку находятся и другие буддийские памятники, например Кара-Тепа.",
+        "en": "Other Buddhist sites, such as Kara Tepe, are nearby."
+      },
+      {
+        "uz": "Termiz — O‘zbekistonning eng janubiy va eng issiq shaharlaridan biri.",
+        "ru": "Термез — один из самых южных и жарких городов Узбекистана.",
+        "en": "Termez is one of the southernmost and hottest cities in Uzbekistan."
+      }
+    ],
+    "bestSeason": {
+      "uz": "Mart–aprel va oktabr–noyabr (yozda juda issiq)",
+      "ru": "Март–апрель и октябрь–ноябрь (летом очень жарко)",
+      "en": "March–April and October–November (summers are very hot)"
+    },
+    "airport": "TMJ",
+    "wikimediaQuery": "Fayaz Tepe Termez",
+    "tags": [
+      "termez",
+      "termiz",
+      "buddhism",
+      "stupa",
+      "kushan",
+      "термез"
+    ]
+  },
+  {
+    "hours": null,
+    "price": null,
+    "id": "ayaz-kala",
+    "country": "UZ",
+    "city": {
+      "uz": "Qoraqalpog‘iston (Elliqal’a)",
+      "ru": "Каракалпакстан (Элликкала)",
+      "en": "Karakalpakstan (Ellikkala)"
+    },
+    "lat": 42,
+    "lng": 61.04,
+    "category": "historic",
+    "unesco": false,
+    "name": {
+      "uz": "Ayozqal’a",
+      "ru": "Аяз-Кала",
+      "en": "Ayaz Kala"
+    },
+    "era": {
+      "uz": "mil. avv. IV asr – milodiy VII asr",
+      "ru": "IV в. до н. э. – VII в. н. э.",
+      "en": "4th century BC – 7th century AD"
+    },
+    "years": [
+      -400,
+      700
+    ],
+    "short": {
+      "uz": "Qizilqum chetidagi tepalikda turgan qadimgi Xorazm qal’alari — cho‘l ustidan ajoyib manzara ochiladi.",
+      "ru": "Крепости Древнего Хорезма на холме у края Кызылкума — с них открывается великолепный вид на пустыню.",
+      "en": "Fortresses of ancient Khorezm on a hill at the edge of the Kyzylkum desert, with sweeping views over the sands."
+    },
+    "history": {
+      "uz": "Ayozqal’a uchta qal’adan iborat: tepalik ustidagi eng qadimgi qal’a va uning etagidagi keyingi davr inshootlari. Ular Qadimgi Xorazmning cho‘l chegarasini qo‘riqlagan. Qal’alar xom g‘isht va paxsadan qurilgan, devorlari bugungacha yaxshi saqlangan. Ayozqal’a «Elliqal’a», ya’ni «ellik qal’a» deb ataladigan hududdagi eng mashhur yodgorliklardan biri.",
+      "ru": "Аяз-Кала — это три крепости: древнейшая на вершине холма и более поздние у его подножия. Они охраняли пустынную границу Древнего Хорезма. Крепости построены из сырцового кирпича и пахсы, их стены неплохо сохранились. Аяз-Кала — один из самых известных памятников района Элликкала («пятьдесят крепостей»).",
+      "en": "Ayaz Kala is a group of three fortresses: the oldest on the hilltop and later ones at its foot. They guarded the desert frontier of ancient Khorezm. Built of mud brick and rammed earth, their walls are still well preserved. It is one of the best-known sites of the Ellikkala district — “fifty fortresses”."
+    },
+    "facts": [
+      {
+        "uz": "Yaqin atrofda Tuproqqal’a va Qizilqal’a kabi boshqa qadimgi Xorazm qal’alari ham bor.",
+        "ru": "Рядом находятся и другие крепости Древнего Хорезма — Топрак-Кала и Кызыл-Кала.",
+        "en": "Other ancient Khorezm fortresses, such as Toprak Kala and Kyzyl Kala, are nearby."
+      },
+      {
+        "uz": "Tepalik etagida sayyohlar uchun o‘tov lageri bor — u yerda tunab, cho‘lda quyosh botishini tomosha qilish mumkin.",
+        "ru": "У подножия холма есть юртовый лагерь, где можно переночевать и встретить закат в пустыне.",
+        "en": "A yurt camp at the foot of the hill lets visitors stay overnight and watch the desert sunset."
+      },
+      {
+        "uz": "Qal’alar Xivadan avtomobilda bir necha soatlik masofada joylashgan.",
+        "ru": "Крепости находятся в нескольких часах езды на машине от Хивы.",
+        "en": "The fortresses are a few hours' drive from Khiva."
+      }
+    ],
+    "bestSeason": {
+      "uz": "Aprel–may va sentabr–oktabr",
+      "ru": "Апрель–май и сентябрь–октябрь",
+      "en": "April–May and September–October"
+    },
+    "airport": "UGC",
+    "wikimediaQuery": "Ayaz Kala fortress",
+    "tags": [
+      "khorezm",
+      "xorazm",
+      "fortress",
+      "karakalpakstan",
+      "desert",
+      "хорезм"
+    ]
+  },
+  {
+    "hours": null,
+    "price": null,
+    "id": "yazd-old-city",
+    "country": "IR",
+    "city": {
+      "uz": "Yazd",
+      "ru": "Йезд",
+      "en": "Yazd"
+    },
+    "lat": 31.9017,
+    "lng": 54.3686,
+    "category": "city",
+    "unesco": true,
+    "name": {
+      "uz": "Yazd tarixiy shahri",
+      "ru": "Исторический город Йезд",
+      "en": "Historic City of Yazd"
+    },
+    "era": {
+      "uz": "O‘rta asrlar – XIX asr",
+      "ru": "Средние века – XIX век",
+      "en": "Middle Ages – 19th century"
+    },
+    "years": [
+      600,
+      1900
+    ],
+    "short": {
+      "uz": "Cho‘l o‘rtasidagi xom g‘ishtli shahar — shamol minoralari (bodgir) va yer osti suv kanallari (qanot) bilan mashhur.",
+      "ru": "Город из сырцового кирпича посреди пустыни, знаменитый ветряными башнями (бадгирами) и подземными каналами (кяризами).",
+      "en": "A mud-brick city in the middle of the desert, famous for its windcatchers (badgirs) and underground water channels (qanats)."
+    },
+    "history": {
+      "uz": "Yazd Eron platosining markazida, ikki cho‘l orasida joylashgan. Shahar aholisi qurg‘oqchil iqlimga moslashib, qanot deb ataluvchi yer osti suv kanallarini va uylarni sovituvchi bodgirlarni qurgan. Marko Polo XIII asrda Yazd haqida ipak matolari bilan mashhur shahar sifatida yozgan. 2017-yilda shaharning tarixiy qismi UNESCO Jahon merosi ro‘yxatiga kiritilgan.",
+      "ru": "Йезд лежит в центре Иранского нагорья между двумя пустынями. Жители приспособились к засушливому климату, построив подземные каналы-кяризы и охлаждающие дома ветряные башни-бадгиры. Марко Поло в XIII веке писал о Йезде как о городе, славном шёлковыми тканями. В 2017 году историческая часть города включена в список Всемирного наследия ЮНЕСКО.",
+      "en": "Yazd lies in the centre of the Iranian plateau between two deserts. Its people adapted to the arid climate by building underground qanat channels and badgir windcatchers that cool their houses. In the 13th century Marco Polo described Yazd as a city noted for its silk cloth. Its historic centre was inscribed as a UNESCO World Heritage site in 2017."
+    },
+    "facts": [
+      {
+        "uz": "Yazd zardushtiylik markazlaridan biri bo‘lib, shaharda hozir ham otashkada ishlaydi.",
+        "ru": "Йезд — один из центров зороастризма; в городе по-прежнему действует храм огня.",
+        "en": "Yazd is a centre of Zoroastrianism, and a fire temple is still active in the city."
+      },
+      {
+        "uz": "Juma masjidining ikki baland minorasi Erondagi eng balandlari qatoriga kiradi.",
+        "ru": "Два высоких минарета Пятничной мечети — одни из самых высоких в Иране.",
+        "en": "The twin minarets of the Jameh Mosque are among the tallest in Iran."
+      },
+      {
+        "uz": "Shahar ko‘chalari tor va soyali qilib qurilgan — bu issiqdan himoyalanish usuli.",
+        "ru": "Улицы города узкие и тенистые — так спасались от жары.",
+        "en": "Its narrow, shaded lanes were designed as protection from the heat."
+      }
+    ],
+    "bestSeason": {
+      "uz": "Mart–aprel va oktabr–noyabr",
+      "ru": "Март–апрель и октябрь–ноябрь",
+      "en": "March–April and October–November"
+    },
+    "airport": "AZD",
+    "wikimediaQuery": "Yazd old city windcatchers",
+    "tags": [
+      "iran",
+      "yazd",
+      "silk road",
+      "badgir",
+      "zoroastrian",
+      "йезд"
+    ]
+  },
+  {
+    "hours": null,
+    "price": null,
+    "id": "tabriz-bazaar",
+    "country": "IR",
+    "city": {
+      "uz": "Tabriz",
+      "ru": "Тебриз",
+      "en": "Tabriz"
+    },
+    "lat": 38.0806,
+    "lng": 46.293,
+    "category": "historic",
+    "unesco": true,
+    "name": {
+      "uz": "Tabriz tarixiy bozori",
+      "ru": "Исторический базар Тебриза",
+      "en": "Tabriz Historic Bazaar"
+    },
+    "era": {
+      "uz": "O‘rta asrlar; asosiy binolar XVIII asr",
+      "ru": "Средние века; основные здания XVIII века",
+      "en": "Middle Ages; main buildings 18th century"
+    },
+    "years": [
+      1000,
+      null
+    ],
+    "short": {
+      "uz": "Dunyodagi eng katta yopiq bozorlardan biri — Ipak yo‘lidagi savdo shahrining ming yillik qalbi.",
+      "ru": "Один из крупнейших крытых базаров мира — тысячелетнее сердце торгового города на Шёлковом пути.",
+      "en": "One of the largest covered bazaars in the world — the centuries-old heart of a Silk Road trading city."
+    },
+    "history": {
+      "uz": "Tabriz asrlar davomida Sharq va G‘arb o‘rtasidagi savdo yo‘llarining muhim chorrahasi bo‘lgan. Bozor bir-biriga ulangan yopiq rastalar, karvonsaroylar, masjidlar va madrasalardan iborat. Marko Polo Tabrizni savdogarlar ko‘p keladigan boy shahar deb ta’riflagan. 2010-yilda bozor majmuasi UNESCO Jahon merosi ro‘yxatiga kiritilgan.",
+      "ru": "Тебриз веками был важным перекрёстком торговых путей между Востоком и Западом. Базар — это связанные между собой крытые торговые ряды, караван-сараи, мечети и медресе. Марко Поло описывал Тебриз как богатый город, куда съезжаются купцы. В 2010 году базарный комплекс включён в список Всемирного наследия ЮНЕСКО.",
+      "en": "For centuries Tabriz was a key crossroads of trade routes between East and West. The bazaar is a network of interconnected covered lanes, caravanserais, mosques and madrasas. Marco Polo described Tabriz as a rich city frequented by merchants. The bazaar complex became a UNESCO World Heritage site in 2010."
+    },
+    "facts": [
+      {
+        "uz": "Bozor bugun ham faol ishlaydi — u yerda gilam, ziravor va zargarlik buyumlari sotiladi.",
+        "ru": "Базар действует и сегодня — здесь торгуют коврами, пряностями и ювелирными изделиями.",
+        "en": "The bazaar is still in use today, selling carpets, spices and jewellery."
+      },
+      {
+        "uz": "Tabriz gilamlari dunyoga mashhur.",
+        "ru": "Тебризские ковры известны во всём мире.",
+        "en": "Tabriz carpets are famous worldwide."
+      },
+      {
+        "uz": "Rastalar g‘ishtdan qurilgan gumbazli tomlar bilan yopilgan.",
+        "ru": "Торговые ряды перекрыты кирпичными куполами.",
+        "en": "The lanes are roofed with brick domes."
+      }
+    ],
+    "bestSeason": {
+      "uz": "May–iyun va sentabr–oktabr",
+      "ru": "Май–июнь и сентябрь–октябрь",
+      "en": "May–June and September–October"
+    },
+    "airport": "TBZ",
+    "wikimediaQuery": "Tabriz Bazaar",
+    "tags": [
+      "iran",
+      "tabriz",
+      "bazaar",
+      "silk road",
+      "тебриз"
+    ]
+  },
+  {
+    "hours": null,
+    "price": null,
+    "id": "old-acre",
+    "country": "IL",
+    "city": {
+      "uz": "Akko",
+      "ru": "Акко",
+      "en": "Acre (Akko)"
+    },
+    "lat": 32.9236,
+    "lng": 35.0681,
+    "category": "city",
+    "unesco": true,
+    "name": {
+      "uz": "Akkoning eski shahri",
+      "ru": "Старый город Акко",
+      "en": "Old City of Acre"
+    },
+    "era": {
+      "uz": "Salb yurishlari davri (XII–XIII asrlar) va Usmonlilar davri (XVIII–XIX asrlar)",
+      "ru": "Эпоха крестоносцев (XII–XIII вв.) и османский период (XVIII–XIX вв.)",
+      "en": "Crusader period (12th–13th c.) and Ottoman period (18th–19th c.)"
+    },
+    "years": [
+      1104,
+      null
+    ],
+    "short": {
+      "uz": "O‘rta yer dengizi bo‘yidagi qal’a-shahar — Usmonlilar shahri ostida salibchilar shahri saqlanib qolgan.",
+      "ru": "Город-крепость на берегу Средиземного моря, под османскими улицами которого сохранился город крестоносцев.",
+      "en": "A walled port on the Mediterranean, with a Crusader town preserved beneath its Ottoman streets."
+    },
+    "history": {
+      "uz": "Akko qadimdan muhim dengiz porti bo‘lgan. Salb yurishlari davrida u Quddus qirolligining asosiy porti va keyinchalik poytaxti bo‘lgan. XVIII asrda Usmonlilar hukmronligi davrida shahar mustahkam devorlar, masjidlar va karvonsaroylar bilan qayta qurilgan. Marko Polo 1271-yilda Xitoyga sayohatini aynan Akkodan boshlagan. 2001-yilda eski shahar UNESCO Jahon merosi ro‘yxatiga kiritilgan.",
+      "ru": "Акко с древности был важным морским портом. В эпоху крестовых походов он стал главным портом, а затем и столицей Иерусалимского королевства. В XVIII веке при османах город отстроили заново — с мощными стенами, мечетями и караван-сараями. Именно из Акко в 1271 году Марко Поло отправился в путешествие в Китай. В 2001 году старый город включён в список Всемирного наследия ЮНЕСКО.",
+      "en": "Acre has been an important seaport since antiquity. During the Crusades it became the main port and later the capital of the Kingdom of Jerusalem. In the 18th century, under the Ottomans, it was rebuilt with strong walls, mosques and caravanserais. It was from Acre that Marco Polo set out for China in 1271. The old city became a UNESCO World Heritage site in 2001."
+    },
+    "facts": [
+      {
+        "uz": "Shahar ostida salibchilar davridagi zallar va tunnellar saqlanib qolgan, ularni ziyorat qilish mumkin.",
+        "ru": "Под городом сохранились залы и туннели эпохи крестоносцев, открытые для посещения.",
+        "en": "Crusader-era halls and tunnels survive beneath the city and can be visited."
+      },
+      {
+        "uz": "Al-Jazzor masjidi Usmonlilar davrining eng mashhur binolaridan biri.",
+        "ru": "Мечеть аль-Джаззара — одно из самых известных зданий османского периода.",
+        "en": "The al-Jazzar Mosque is one of the best-known Ottoman buildings."
+      },
+      {
+        "uz": "Shahar devorlari to‘g‘ridan-to‘g‘ri dengiz bo‘yida joylashgan.",
+        "ru": "Городские стены стоят прямо у моря.",
+        "en": "The city walls rise straight from the sea."
+      }
+    ],
+    "bestSeason": {
+      "uz": "Mart–may va sentabr–noyabr",
+      "ru": "Март–май и сентябрь–ноябрь",
+      "en": "March–May and September–November"
+    },
+    "airport": "TLV",
+    "wikimediaQuery": "Old City of Acre",
+    "tags": [
+      "israel",
+      "acre",
+      "akko",
+      "crusaders",
+      "marco polo",
+      "акко"
+    ]
   }
 ]
