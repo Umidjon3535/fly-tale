@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { CONTACT } from '../config';
+import type { TripPreset } from './BudgetFinder';
 import { countryName } from '../data/countries';
 import type { Place, TravelStyle, VisaStatus } from '../data/types';
 import { useLocalStorage } from '../hooks/useLocalStorage';
@@ -10,9 +11,11 @@ import {
   addDays,
   estimateTrip,
   flightsUrl,
-  formatMoney,
-  formatRange,
+  formatRangeUsd,
+  formatRangeUzs,
+  formatUsd,
   hotelsUrl,
+  type Range,
   partnersFor,
   recommendedNights,
   TRAIN_URL,
@@ -23,6 +26,8 @@ interface Props {
   place: Place;
   home: LatLng;
   onToast: (msg: string) => void;
+  /** Byudjet qidiruvidan kelgan kechalar soni va sana */
+  preset?: TripPreset;
 }
 
 interface TripPrefs {
@@ -41,7 +46,7 @@ const VISA_UI: Record<VisaStatus, { color: string; icon: IconName }> = {
 
 const toInputDate = (d: Date) => d.toISOString().slice(0, 10);
 
-export function TripPlanner({ place, home, onToast }: Props) {
+export function TripPlanner({ place, home, onToast, preset }: Props) {
   const { t, tr, lang } = useI18n();
 
   // Foydalanuvchiga eng yaqin aeroport — standart jo'nash nuqtasi
@@ -51,12 +56,12 @@ export function TripPlanner({ place, home, onToast }: Props) {
   );
   const [prefs, setPrefs] = useLocalStorage<TripPrefs>('tg:trip', { origin: nearestOrigin, travelers: 2, style: 'standard' });
   const origin = travel.origins.find((o) => o.airport === prefs.origin) ?? travel.origins[0];
-  const [nights, setNights] = useState(() => recommendedNights(place, origin));
-  const [date, setDate] = useState(() => toInputDate(addDays(new Date(), 30)));
+  const [nights, setNights] = useState(() => preset?.nights ?? recommendedNights(place, origin));
+  const [date, setDate] = useState(() => preset?.date ?? toInputDate(addDays(new Date(), 30)));
 
   const est = useMemo(
-    () => estimateTrip({ place, origin, nights, travelers: prefs.travelers, style: prefs.style }),
-    [place, origin, nights, prefs.travelers, prefs.style],
+    () => estimateTrip({ place, origin, nights, travelers: prefs.travelers, style: prefs.style, depart: new Date(date + 'T00:00:00') }),
+    [place, origin, nights, prefs.travelers, prefs.style, date],
   );
   const partnerList = useMemo(() => partnersFor(place.country), [place.country]);
 
@@ -69,11 +74,18 @@ export function TripPlanner({ place, home, onToast }: Props) {
     : t.visaCheck;
   const visaUi = VISA_UI[visa];
   const departDate = new Date(date + 'T00:00:00');
+  const c = est.costs;
+  const usd = (x: Range) => formatRangeUsd(x, lang);
+  const pct = (k: number) => String(Math.round(Math.abs(k - 1) * 100));
+  const priceNotes = [
+    est.seasonK > 1.04 ? t.seasonHigh.replace('{p}', pct(est.seasonK)) : est.seasonK < 0.96 ? t.seasonLow.replace('{p}', pct(est.seasonK)) : null,
+    est.leadK > 1.04 ? t.leadLate.replace('{p}', pct(est.leadK)) : est.leadK < 0.96 ? t.leadEarly.replace('{p}', pct(est.leadK)) : null,
+  ].filter((x): x is string => !!x);
   const styleLabel = { budget: t.styleBudget, standard: t.styleStandard, comfort: t.styleComfort };
   const destCity = tr(place.city).split(/[(/]/)[0].trim();
 
-  const copyRequest = async () => {
-    const text = t.requestText
+  const budgetText = formatRangeUsd(est.total, lang) + (formatRangeUzs(est.total, lang) ? ` (≈ ${formatRangeUzs(est.total, lang)})` : '');
+  const requestText = t.requestText
       .replace('{place}', tr(place.name))
       .replace('{country}', countryName(place.country, lang))
       .replace('{from}', tr(origin.name))
@@ -81,14 +93,18 @@ export function TripPlanner({ place, home, onToast }: Props) {
       .replace('{nights}', String(nights))
       .replace('{people}', String(prefs.travelers))
       .replace('{style}', styleLabel[prefs.style])
-      .replace('{budget}', formatRange(est.total, lang));
+      .replace('{budget}', budgetText);
+  const copyRequest = async () => {
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(requestText);
       onToast(t.requestCopied);
     } catch {
-      window.prompt(t.requestBtn, text);
+      window.prompt(t.requestBtn, requestText);
     }
   };
+  // Telegram'ning "ulashish" oynasi: foydalanuvchi istalgan turoperator yoki do'stini tanlaydi
+  const telegramShareUrl = `https://t.me/share/url?url=${encodeURIComponent(location.origin + '/?place=' + place.id)}&text=${encodeURIComponent(requestText)}`;
+  const operatorsSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(t.operatorsQuery.replace('{country}', countryName(place.country, lang)))}`;
 
   const hours = est.travelHours < 1 ? est.travelHours.toFixed(1) : Math.round(est.travelHours);
 
@@ -177,24 +193,44 @@ export function TripPlanner({ place, home, onToast }: Props) {
       {/* 4. Xarajatlar */}
       <section className="overflow-hidden rounded-2xl border border-white/10">
         <dl className="divide-y divide-white/[0.07] text-sm">
-          <CostRow label={est.mode === 'flight' ? t.costTransportFlight : t.costTransportGround} value={formatRange(est.transport, lang)} sub={`${formatRange(est.transportPerPerson, lang)} × ${prefs.travelers}`} />
           <CostRow
-            label={t.costStay}
-            value={formatRange(est.stay, lang)}
-            sub={t.costStayHint.replace('{days}', String(nights + 1)).replace('{people}', String(prefs.travelers)).replace('{daily}', formatMoney(est.dailyPerPerson, lang))}
+            label={est.mode === 'flight' ? t.costTransportFlight : t.costTransportGround}
+            value={usd(c.transport)}
+            sub={`${usd(est.transportPerPerson)} × ${prefs.travelers} · ${est.mode === 'flight' ? (est.fareFromTable ? t.fareTable : t.fareModel) : t.fareModel}${est.feeder ? ' ' + t.feederNote : ''}`}
           />
-          <CostRow label={t.costContingency} value={formatRange(est.contingency, lang)} />
-          <CostRow label={t.costEntry} value={t.costNotIncluded} muted />
-          {visa !== 'domestic' && visa !== 'free' && <CostRow label={t.costVisa} value={t.costNotIncluded} muted />}
+          <CostRow
+            label={t.costHotel}
+            value={usd(c.hotel)}
+            sub={t.costHotelHint.replace('{rooms}', String(est.rooms)).replace('{nights}', String(nights)).replace('{price}', formatUsd(est.hotelPerNight, lang))}
+          />
+          <CostRow
+            label={t.costFood}
+            value={usd(c.food)}
+            sub={t.costFoodHint.replace('{days}', String(est.days)).replace('{people}', String(prefs.travelers)).replace('{daily}', formatUsd(est.dailyPerPerson, lang))}
+          />
+          {c.transfer.max > 0 && <CostRow label={t.costTransfer} value={usd(c.transfer)} />}
+          <CostRow label={t.costEntryEst} value={usd(c.entry)} />
+          {c.visa.max > 0 && <CostRow label={t.costVisaFee} value={usd(c.visa)} />}
+          {est.visaUnknown && <CostRow label={t.costVisaFee} value={t.costVisaUnknown} muted />}
+          {c.insurance.max > 0 && <CostRow label={t.costInsurance} value={usd(c.insurance)} />}
+          <CostRow label={t.costContingencyP.replace('{p}', String(Math.round(travel.costModel.contingency * 100)))} value={usd(c.contingency)} />
         </dl>
         <div className="bg-gradient-to-r from-lojuvard/60 to-night-800/40 px-4 py-3">
           <p className="text-xs uppercase tracking-wider text-white/60">{t.costTotal}</p>
-          <p className="font-display text-xl text-gold-light">{formatRange(est.total, lang)}</p>
+          <p className="font-display text-xl text-gold-light">{usd(est.total)}</p>
+          {formatRangeUzs(est.total, lang) && <p className="text-sm font-semibold text-white/85">≈ {formatRangeUzs(est.total, lang)}</p>}
           <p className="text-xs text-white/65">
-            ≈ {formatRange(est.perPerson, lang)} {t.costPerPerson}
+            ≈ {usd(est.perPerson)} {t.costPerPerson}
           </p>
         </div>
       </section>
+      {priceNotes.length > 0 && (
+        <ul className="space-y-1 text-xs text-gold-light/90">
+          {priceNotes.map((n) => (
+            <li key={n}>• {n}</li>
+          ))}
+        </ul>
+      )}
       <p className="text-[11px] leading-relaxed text-white/50">
         {t.estimateNote} {t.dataReviewed}: {travel.lastReviewed}.
       </p>
@@ -222,14 +258,21 @@ export function TripPlanner({ place, home, onToast }: Props) {
       <section>
         <h3 className="font-display mb-2 text-base text-gold-light">{t.partnersTitle}</h3>
         {partnerList.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-white/20 p-4 text-sm text-white/70">
-            <p>{t.partnersEmpty}</p>
+          <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-sm">
+            <p className="text-white/80">{t.partnersEmptyHelp}</p>
+            <ol className="mt-2 space-y-1 text-xs text-white/60">
+              <li>1. {t.partnersStep1}</li>
+              <li>2. {t.partnersStep2}</li>
+            </ol>
+            <a className="action-btn mt-3" target="_blank" rel="noopener noreferrer" href={operatorsSearchUrl}>
+              <Icon name="search" size={16} /> {t.findOperators}
+            </a>
             {(CONTACT.telegram || CONTACT.email) && (
               <a
                 href={CONTACT.telegram ? `https://t.me/${CONTACT.telegram}` : `mailto:${CONTACT.email}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-block font-semibold text-turquoise hover:underline"
+                className="mt-3 block text-xs font-semibold text-turquoise hover:underline"
               >
                 {t.becomePartner} →
               </a>
@@ -254,9 +297,21 @@ export function TripPlanner({ place, home, onToast }: Props) {
             ))}
           </ul>
         )}
-        <button type="button" onClick={copyRequest} className="btn-primary mt-3 w-full">
-          <Icon name="share" size={16} /> {t.requestBtn}
-        </button>
+        <details className="group mt-3 rounded-2xl border border-white/10 bg-white/[0.03]">
+          <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-xs font-semibold text-white/75 hover:text-white">
+            {t.requestPreview}
+            <Icon name="chevronDown" size={14} className="transition group-open:rotate-180" />
+          </summary>
+          <p className="whitespace-pre-line px-4 pb-3 text-xs leading-relaxed text-white/70">{requestText}</p>
+        </details>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <a href={telegramShareUrl} target="_blank" rel="noopener noreferrer" className="btn-primary justify-center">
+            <Icon name="share" size={16} /> {t.requestTelegram}
+          </a>
+          <button type="button" onClick={copyRequest} className="action-btn justify-center">
+            {t.requestCopy}
+          </button>
+        </div>
       </section>
     </div>
   );

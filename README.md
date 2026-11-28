@@ -17,7 +17,8 @@ npm install          # bog'liqliklarni o'rnatish
 npm run dev          # ishlab chiqish serveri: http://localhost:5173
 npm run build        # tip tekshiruvi + production build (dist/ papkasiga)
 npm run preview      # tayyor build'ni lokal ko'rish
-npm run validate:data  # places.json tuzilmasini tekshirish
+npm run validate:data  # places.json va travel.json tuzilmasini tekshirish
+npm test             # narx va byudjet hisob-kitobi testlari (Vitest)
 ```
 
 `dist/` papkasini istalgan statik hostingga (Vercel, Netlify, Nginx, GitHub Pages) joylash mumkin.
@@ -34,6 +35,10 @@ npm run validate:data  # places.json tuzilmasini tekshirish
 | Panel | Kompyuterda o'ngdan, telefonda pastdan (tortib yopiladi); galereya (karusel, swipe, kattalashtirish), davri, UNESCO belgisi, tarix, faktlar, amaliy ma'lumot, ovozli o'qish, Google Maps, sevimlilar, ulashish, yaqin joylar |
 | Rasmlar | Wikimedia Commons API orqali; har bir rasm ostida **muallif va litsenziya**; lazy-loading; yuklanmasa — girih naqshli zaxira tasvir |
 | Qidiruv / filtr | 3 tildagi nom, shahar, mamlakat va teglar bo'yicha; turkum, mamlakat, qit'a, UNESCO, sevimlilar filtrlari |
+| Tarix | **Vaqt chizig'i** (davrlar va ikki tutqichli slayder) va **tarixiy marshrutlar**: Buyuk Ipak yo'li, Amir Temur merosi, O'zbekiston durdonalari, Qadimgi dunyo, Yangi 7 mo'jiza — globusda yoy bilan chiziladi, samolyot ketma-ket uchadi |
+| Pasport | «Men borganman» muhrlari, statistika, nishonlar; **«Bu qaysi joy?» viktorinasi** |
+| Jonli | Joy panelida ob-havo (3 kun) va mahalliy vaqt (Open-Meteo); sayohatlarda **audio gid** |
+| Byudjet | «Pulim bilan qayerga boraman?» — summa, kishilar, oy va uslub bo'yicha mos joylar |
 | Sayohat | "Tasodifiy sayohat", "Mening marshrutim" (tartibni o'zgartirish, umumiy masofa, ketma-ket uchish) |
 | Tillar | O'zbek (lotin), Rus, Ingliz; tanlov `localStorage`'da saqlanadi |
 | Havola | `?place=registan` — sahifa ochilganda samolyot shu joyga uchadi ("Ulashish" shu havolani beradi) |
@@ -87,6 +92,7 @@ npm run validate:data  # places.json tuzilmasini tekshirish
   "lat": 39.7752, "lng": 64.4153,     // o'nlik gradus (Google Maps'dan olish mumkin)
   "category": "religious",            // historic | museum | religious | nature | modern | city
   "era":     { "uz": "1530-yillar", "ru": "1530-е", "en": "1530s" },
+  "years":   [1530, 1536],             // vaqt chizig'i uchun; mil. avv. — manfiy; tabiat — null
   "unesco": true,
   "short":   { "uz": "2–3 gap", "ru": "…", "en": "…" },
   "history": { "uz": "Batafsil tarix", "ru": "…", "en": "…" },
@@ -120,6 +126,14 @@ Foydalanuvchi jo'nash shahri, sanasi, kechalar soni, kishilar soni va uslubni (t
 | `src/data/partners.json` | Hamkor turoperatorlar ro'yxati (hozir bo'sh) |
 | `src/config.ts` | Loyiha egasining aloqa ma'lumotlari («Hamkor bo'ling» havolasi uchun) |
 | `src/lib/tripCost.ts` | Hisoblash mantig'i va tashqi havolalar (Google Flights, Booking.com, railway.uz) |
+
+**Narx modeli 2.0** (batafsil: [docs/ROADMAP.md](docs/ROADMAP.md)): aviachipta yo'nalishlar jadvalidan (`costModel.fares`),
+mavsum va bron muddati koeffitsienti bilan; mehmonxona 2 kishiga 1 xona; ovqat, mahalliy transport, transfer, viza to'lovi,
+sug'urta va kirish chiptalari alohida qatorlarda. USD → so'm kursi ilova ochilganda **cbu.uz** dan olinadi (12 soat keshlanadi).
+
+**Byudjet bo'yicha qidiruv** (pastki menyuda «Byudjet»): foydalanuvchi yonidagi summani (so'm yoki $), kishilar sonini,
+oyni va uslubni kiritadi. Natijada qaysi joylarga, necha kechaga va qaysi uslubda borish mumkinligi chiqadi
+(«Yetadi» / «Chegarada»). Mos joylarni globusda alohida ko'rsatish mumkin. Mantiq: `src/lib/budget.ts`.
 
 **Muhim:** narxlar **taxminiy model** asosida hisoblanadi, ular haqiqiy narx emas.
 Haqiqiy narxni foydalanuvchi panelidagi havolalar orqali ko'radi.

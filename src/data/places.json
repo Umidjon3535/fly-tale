@@ -23,6 +23,10 @@
       "ru": "XV–XVII века",
       "en": "15th–17th centuries"
     },
+    "years": [
+      1417,
+      1660
+    ],
     "short": {
       "uz": "Samarqandning yuragi — uchta muhtasham madrasa bilan o‘ralgan maydon. O‘rta Osiyo me’morchiligining eng mashhur ramzlaridan biri.",
       "ru": "Сердце Самарканда — площадь, окружённая тремя величественными медресе. Один из самых узнаваемых символов архитектуры Центральной Азии.",
@@ -88,6 +92,10 @@
       "ru": "1403–1404",
       "en": "1403–1404"
     },
+    "years": [
+      1403,
+      1404
+    ],
     "short": {
       "uz": "Amir Temur va Temuriylar sulolasi vakillari dafn etilgan maqbara. Qovurg‘ali feruza gumbazi Samarqand osmonining ramzi.",
       "ru": "Усыпальница Амира Тимура и представителей династии Тимуридов. Её ребристый бирюзовый купол — символ Самарканда.",
@@ -152,6 +160,10 @@
       "ru": "XI–XIX века (в основном XIV–XV)",
       "en": "11th–19th centuries (mostly 14th–15th)"
     },
+    "years": [
+      1000,
+      1880
+    ],
     "short": {
       "uz": "Koshinlar bilan qoplangan maqbaralar ko‘chasi — Samarqanddagi eng jozibali ziyoratgohlardan biri.",
       "ru": "Улица мавзолеев, облицованных изразцами, — одно из самых притягательных святых мест Самарканда.",
@@ -216,6 +228,10 @@
       "ru": "1399–1404",
       "en": "1399–1404"
     },
+    "years": [
+      1399,
+      1404
+    ],
     "short": {
       "uz": "Amir Temur Hindiston yurishidan so‘ng qurdirgan ulkan jome masjidi. O‘z davrida islom olamidagi eng katta masjidlardan biri bo‘lgan.",
       "ru": "Огромная соборная мечеть, построенная Тимуром после индийского похода. В своё время — одна из крупнейших мечетей исламского мира.",
@@ -280,6 +296,10 @@
       "ru": "1420-е годы",
       "en": "1420s"
     },
+    "years": [
+      1420,
+      1429
+    ],
     "short": {
       "uz": "O‘rta asrlarning eng yirik astronomik rasadxonalaridan biri qoldiqlari. Bu yerda Ulug‘bek mashhur yulduzlar jadvalini tuzgan.",
       "ru": "Остатки одной из крупнейших астрономических обсерваторий Средневековья. Здесь Улугбек составил свой знаменитый звёздный каталог.",
@@ -344,6 +364,10 @@
       "ru": "Древность; многократно перестраивалась",
       "en": "Ancient; rebuilt many times"
     },
+    "years": [
+      500,
+      1920
+    ],
     "short": {
       "uz": "Buxoro hukmdorlarining asrlar davomidagi qarorgohi bo‘lgan ulkan qal’a. Bugun uning ichida muzeylar joylashgan.",
       "ru": "Массивная крепость, веками служившая резиденцией правителей Бухары. Сегодня внутри работают музеи.",
@@ -408,6 +432,10 @@
       "ru": "1127 (минарет); XVI век (мечеть и медресе)",
       "en": "1127 (minaret); 16th century (mosque and madrasa)"
     },
+    "years": [
+      1127,
+      1536
+    ],
     "short": {
       "uz": "Kalon minorasi, Kalon masjidi va Mir Arab madrasasidan iborat Buxoroning asosiy me’moriy majmuasi.",
       "ru": "Главный архитектурный ансамбль Бухары: минарет Калян, мечеть Калян и медресе Мири-Араб.",
@@ -472,6 +500,10 @@
       "ru": "XVI–XVII века",
       "en": "16th–17th centuries"
     },
+    "years": [
+      1568,
+      1622
+    ],
     "short": {
       "uz": "Qadimiy hovuz atrofidagi madrasa va xonaqohlar majmuasi — Buxoro eski shahrining eng jonli maskani.",
       "ru": "Ансамбль медресе и ханаки вокруг старинного пруда — самое оживлённое место старой Бухары.",
@@ -536,6 +568,10 @@
       "ru": "Конец IX – начало X века",
       "en": "Late 9th – early 10th century"
     },
+    "years": [
+      892,
+      943
+    ],
     "short": {
       "uz": "O‘rta Osiyodagi saqlanib qolgan eng qadimiy islomiy obidalardan biri. Pishiq g‘ishtdan to‘qilgan naqshlari bilan mashhur.",
       "ru": "Один из древнейших сохранившихся исламских памятников Центральной Азии, знаменитый узорной кирпичной кладкой.",
@@ -600,6 +636,10 @@
       "ru": "1807",
       "en": "1807"
     },
+    "years": [
+      1807,
+      1807
+    ],
     "short": {
       "uz": "To‘rtta feruza gumbazli minorasi bor kichik va o‘ziga xos bino — Buxoroning eng ko‘p suratga olinadigan joylaridan biri.",
       "ru": "Небольшое необычное здание с четырьмя башенками под бирюзовыми куполами — одно из самых фотографируемых мест Бухары.",
@@ -664,6 +704,10 @@
       "ru": "В основном XVII–XIX века",
       "en": "Mostly 17th–19th centuries"
     },
+    "years": [
+      1600,
+      1900
+    ],
     "short": {
       "uz": "Xivaning devorlar bilan o‘ralgan ichki shahri — ochiq osmon ostidagi muzey-shahar. O‘zbekistondagi birinchi UNESCO obyekti.",
       "ru": "Обнесённый стенами внутренний город Хивы — город-музей под открытым небом и первый объект ЮНЕСКО в Узбекистане.",
@@ -728,6 +772,10 @@
       "ru": "1380–1404",
       "en": "1380–1404"
     },
+    "years": [
+      1380,
+      1404
+    ],
     "short": {
       "uz": "Amir Temurning ona shahri Shahrisabzdagi yozgi saroy qoldiqlari. Ulkan peshtoq qoldig‘i hamon kishini hayratga soladi.",
       "ru": "Остатки летнего дворца Тимура в его родном Шахрисабзе. Сохранившиеся части гигантского портала до сих пор поражают.",
@@ -792,6 +840,10 @@
       "ru": "XVI век; реконструирован в 2007 году",
       "en": "16th century; rebuilt in 2007"
     },
+    "years": [
+      1500,
+      2007
+    ],
     "short": {
       "uz": "Toshkentning diniy markazi. Bu yerda dunyodagi eng qadimiy Qur’on nusxalaridan biri — Usmon Qur’oni saqlanadi.",
       "ru": "Религиозный центр Ташкента, где хранится один из древнейших списков Корана — Коран Усмана.",
@@ -856,6 +908,7 @@
       "ru": "Природная территория",
       "en": "Natural area"
     },
+    "years": null,
     "short": {
       "uz": "Toshkentdan qariyb 80 km uzoqlikdagi mashhur tog‘ kurorti. Yozda sayr, qishda chang‘i uchun sevimli joy.",
       "ru": "Популярный горный курорт примерно в 80 км от Ташкента: летом — походы, зимой — лыжи.",
@@ -921,6 +974,10 @@
       "ru": "1970-е годы",
       "en": "1970s"
     },
+    "years": [
+      1970,
+      1977
+    ],
     "short": {
       "uz": "Tog‘lar qurshovidagi zangori ko‘l — toshkentliklarning sevimli yozgi dam olish maskani.",
       "ru": "Бирюзовое озеро в окружении гор — любимое место летнего отдыха ташкентцев.",
@@ -986,6 +1043,10 @@
       "ru": "1966",
       "en": "1966"
     },
+    "years": [
+      1966,
+      null
+    ],
     "short": {
       "uz": "Rus avangardi asarlarining dunyodagi eng yirik to‘plamlaridan biri saqlanadigan muzey. Uni ko‘pincha «Cho‘ldagi Luvr» deb atashadi.",
       "ru": "Музей с одной из крупнейших в мире коллекций русского авангарда, которую часто называют «Лувром в пустыне».",
@@ -1050,6 +1111,10 @@
       "ru": "1985",
       "en": "1985"
     },
+    "years": [
+      1978,
+      1985
+    ],
     "short": {
       "uz": "375 metrlik teleminora — Markaziy Osiyodagi eng baland inshoot. Kuzatuv maydonchasidan shahar kaftdagidek ko‘rinadi.",
       "ru": "Телебашня высотой 375 метров — самое высокое сооружение Центральной Азии. Со смотровой площадки город виден как на ладони.",
@@ -1114,6 +1179,10 @@
       "ru": "1871",
       "en": "1871"
     },
+    "years": [
+      1871,
+      1873
+    ],
     "short": {
       "uz": "Qo‘qon xonligining so‘nggi hukmdorlaridan biri qurdirgan rang-barang saroy. Bugun u o‘lkashunoslik muzeyi.",
       "ru": "Яркий дворец одного из последних правителей Кокандского ханства. Сегодня здесь краеведческий музей.",
@@ -1178,6 +1247,10 @@
       "ru": "С I тысячелетия до н. э. до XVIII века",
       "en": "From the 1st millennium BC to the 18th century"
     },
+    "years": [
+      -600,
+      1800
+    ],
     "short": {
       "uz": "Buyuk Ipak yo‘lining eng yirik vohalaridan biri bo‘lgan qadimiy shahar xarobalari. Turli davrlarga oid bir necha shahar yonma-yon joylashgan.",
       "ru": "Руины одного из крупнейших оазисов Великого шёлкового пути. Здесь рядом лежат несколько городов разных эпох.",
@@ -1242,6 +1315,10 @@
       "ru": "1442 (мечеть)",
       "en": "1442 (mosque)"
     },
+    "years": [
+      1442,
+      1442
+    ],
     "short": {
       "uz": "Ipak yo‘lining sharqiy darvozasi bo‘lgan qadimiy shahar va uning markazidagi katta Hayitgoh masjidi.",
       "ru": "Древний город — восточные ворота Шёлкового пути — и большая мечеть Ид Ках в его центре.",
@@ -1306,6 +1383,10 @@
       "ru": "532–537",
       "en": "532–537"
     },
+    "years": [
+      532,
+      537
+    ],
     "short": {
       "uz": "Vizantiya me’morchiligining durdonasi — ming yildan ko‘proq vaqt davomida dunyodagi eng katta ibodatxonalardan biri.",
       "ru": "Шедевр византийской архитектуры, более тысячи лет остававшийся одним из крупнейших храмов мира.",
@@ -1370,6 +1451,10 @@
       "ru": "III век до н. э.",
       "en": "3rd century BC"
     },
+    "years": [
+      -246,
+      -206
+    ],
     "short": {
       "uz": "Xitoyning birinchi imperatori Sin Shixuandi maqbarasini «qo‘riqlayotgan» minglab loy askarlar.",
       "ru": "Тысячи глиняных воинов, «охраняющих» гробницу первого императора Китая Цинь Шихуанди.",
@@ -1435,6 +1520,10 @@
       "ru": "IV–XIV века",
       "en": "4th–14th centuries"
     },
+    "years": [
+      366,
+      1368
+    ],
     "short": {
       "uz": "Cho‘l chetidagi qoyaga o‘yilgan yuzlab buddaviy g‘or-ibodatxonalar — Ipak yo‘li san’atining xazinasi.",
       "ru": "Сотни буддийских пещерных храмов, вырубленных в скале на краю пустыни, — сокровищница искусства Шёлкового пути.",
@@ -1499,6 +1588,10 @@
       "ru": "1598–1629",
       "en": "1598–1629"
     },
+    "years": [
+      1598,
+      1629
+    ],
     "short": {
       "uz": "Safaviylar poytaxti Isfahondagi ulkan maydon — atrofida masjidlar, saroy va qadimiy bozor joylashgan.",
       "ru": "Огромная площадь в сафавидской столице Исфахане, окружённая мечетями, дворцом и старинным базаром.",
@@ -1563,6 +1656,10 @@
       "ru": "С 518 года до н. э.",
       "en": "From 518 BC"
     },
+    "years": [
+      -518,
+      -330
+    ],
     "short": {
       "uz": "Ahamaniylar imperiyasining tantanali poytaxti xarobalari. Toshga o‘yilgan relyeflari bilan mashhur.",
       "ru": "Руины церемониальной столицы державы Ахеменидов, знаменитые каменными рельефами.",
@@ -1627,6 +1724,10 @@
       "ru": "1389–1405 (не завершён)",
       "en": "1389–1405 (unfinished)"
     },
+    "years": [
+      1389,
+      1405
+    ],
     "short": {
       "uz": "Amir Temur buyrug‘i bilan qurilgan ulkan maqbara — Temuriylar me’morchiligining eng yirik namunalaridan biri.",
       "ru": "Огромный мавзолей, построенный по приказу Амира Тимура, — один из крупнейших памятников тимуридской архитектуры.",
@@ -1692,6 +1793,10 @@
       "ru": "XI век",
       "en": "11th century"
     },
+    "years": [
+      1000,
+      1100
+    ],
     "short": {
       "uz": "Qoraxoniylar poytaxti Bolasog‘un qoldiqlari orasida turgan qadimiy minora. Atrofida tosh haykallar — balballar bor.",
       "ru": "Древний минарет среди остатков караханидской столицы Баласагун. Вокруг стоят каменные изваяния — балбалы.",
@@ -1756,6 +1861,10 @@
       "ru": "705–715",
       "en": "705–715"
     },
+    "years": [
+      705,
+      715
+    ],
     "short": {
       "uz": "Dunyodagi eng qadimiy va eng katta masjidlardan biri. Oltin mozaikalari bilan mashhur.",
       "ru": "Одна из старейших и крупнейших мечетей мира, знаменитая золотыми мозаиками.",
@@ -1821,6 +1930,10 @@
       "ru": "XXVI век до н. э.",
       "en": "26th century BC"
     },
+    "years": [
+      -2600,
+      -2500
+    ],
     "short": {
       "uz": "Qadimgi Misr fir’avnlarining ulkan maqbaralari. Qadimgi dunyoning yetti mo‘jizasidan bugungacha saqlanib qolgan yagonasi.",
       "ru": "Гигантские гробницы фараонов Древнего Египта — единственное сохранившееся из семи чудес древнего мира.",
@@ -1885,6 +1998,10 @@
       "ru": "IV век до н. э. – I век н. э.",
       "en": "4th century BC – 1st century AD"
     },
+    "years": [
+      -400,
+      100
+    ],
     "short": {
       "uz": "Qizil qoyalarga o‘yilgan nabatiylar shahri. Al-Xazna («Xazina») binosi dunyoga mashhur.",
       "ru": "Город набатеев, высеченный в красных скалах. Всемирно известно здание Аль-Хазне («Сокровищница»).",
@@ -1949,6 +2066,10 @@
       "ru": "XV век",
       "en": "15th century"
     },
+    "years": [
+      1450,
+      1470
+    ],
     "short": {
       "uz": "And tog‘lari cho‘qqisidagi inklar shahri. Bulutlar orasidagi tosh teraslar bilan mashhur.",
       "ru": "Город инков на вершине в Андах, знаменитый каменными террасами среди облаков.",
@@ -2014,6 +2135,10 @@
       "ru": "VII век до н. э. – XVII век н. э.",
       "en": "7th century BC – 17th century AD"
     },
+    "years": [
+      -700,
+      1644
+    ],
     "short": {
       "uz": "Shimoliy chegaralarni himoya qilish uchun asrlar davomida qurilgan devorlar tizimi. Badaling — eng mashhur qismi.",
       "ru": "Система стен, веками возводившаяся для защиты северных рубежей. Бадалин — самый известный участок.",
@@ -2078,6 +2203,10 @@
       "ru": "1632–1653",
       "en": "1632–1653"
     },
+    "years": [
+      1632,
+      1653
+    ],
     "short": {
       "uz": "Boburiy podshoh Shoh Jahon sevimli rafiqasi xotirasiga qurdirgan oq marmar maqbara — muhabbat ramzi.",
       "ru": "Мавзолей из белого мрамора, построенный падишахом Шах-Джаханом в память о любимой жене, — символ любви.",
@@ -2143,6 +2272,10 @@
       "ru": "70–80 годы н. э.",
       "en": "70–80 AD"
     },
+    "years": [
+      70,
+      80
+    ],
     "short": {
       "uz": "Qadimgi Rimning eng katta amfiteatri — gladiatorlar janglari bo‘lib o‘tgan joy.",
       "ru": "Крупнейший амфитеатр Древнего Рима, где проходили бои гладиаторов.",
@@ -2207,6 +2340,10 @@
       "ru": "V век до н. э.",
       "en": "5th century BC"
     },
+    "years": [
+      -500,
+      -400
+    ],
     "short": {
       "uz": "Afina ustidagi qoyali tepalik va undagi Parfenon ibodatxonasi — qadimgi yunon madaniyatining ramzi.",
       "ru": "Скалистый холм над Афинами с храмом Парфенон — символ древнегреческой культуры.",
@@ -2271,6 +2408,10 @@
       "ru": "Начало XII века",
       "en": "Early 12th century"
     },
+    "years": [
+      1113,
+      1150
+    ],
     "short": {
       "uz": "Dunyodagi eng katta diniy inshoot. Kxmer imperiyasining shon-shuhrati ramzi.",
       "ru": "Крупнейшее религиозное сооружение в мире и символ величия Кхмерской империи.",
@@ -2335,6 +2476,10 @@
       "ru": "1887–1889",
       "en": "1887–1889"
     },
+    "years": [
+      1887,
+      1889
+    ],
     "short": {
       "uz": "Parijning ramzi bo‘lgan temir minora. 1889-yilgi Butunjahon ko‘rgazmasi uchun qurilgan.",
       "ru": "Железная башня — символ Парижа, построенная к Всемирной выставке 1889 года.",
@@ -2399,6 +2544,10 @@
       "ru": "Примерно VI–XIII века",
       "en": "About 6th–13th centuries"
     },
+    "years": [
+      500,
+      1300
+    ],
     "short": {
       "uz": "Mayya tsivilizatsiyasining yirik shahri. Kukulkan piramidasi (El Kastilyo) uning ramzi.",
       "ru": "Крупный город цивилизации майя; его символ — пирамида Кукулькана (Эль-Кастильо).",
@@ -2463,6 +2612,10 @@
       "ru": "Около 3000–1500 гг. до н. э.",
       "en": "About 3000–1500 BC"
     },
+    "years": [
+      -3000,
+      -1500
+    ],
     "short": {
       "uz": "Tarixdan oldingi davrga oid ulkan tosh doira — dunyodagi eng mashhur megalitik yodgorlik.",
       "ru": "Огромный каменный круг доисторической эпохи — самый известный мегалитический памятник мира.",
@@ -2527,6 +2680,10 @@
       "ru": "1793 (как музей)",
       "en": "1793 (as a museum)"
     },
+    "years": [
+      1793,
+      null
+    ],
     "short": {
       "uz": "Dunyodagi eng ko‘p tashrif buyuriladigan muzey. Bu yerda «Mona Liza» saqlanadi.",
       "ru": "Самый посещаемый музей мира, где хранится «Мона Лиза».",
@@ -2595,6 +2752,10 @@
       "ru": "1753 (основан)",
       "en": "1753 (founded)"
     },
+    "years": [
+      1753,
+      null
+    ],
     "short": {
       "uz": "Insoniyat tarixi va madaniyatiga bag‘ishlangan dunyodagi eng yirik muzeylardan biri.",
       "ru": "Один из крупнейших в мире музеев истории и культуры человечества.",
@@ -2659,6 +2820,10 @@
       "ru": "1764 (основан)",
       "en": "1764 (founded)"
     },
+    "years": [
+      1764,
+      null
+    ],
     "short": {
       "uz": "Qishki saroy va qo‘shni binolarda joylashgan ulkan san’at muzeyi — dunyodagi eng yiriklardan biri.",
       "ru": "Огромный художественный музей в Зимнем дворце и соседних зданиях — один из крупнейших в мире.",
@@ -2723,6 +2888,10 @@
       "ru": "1506–1626",
       "en": "1506–1626"
     },
+    "years": [
+      1506,
+      1626
+    ],
     "short": {
       "uz": "Katolik olamining bosh ibodatxonasi va Uyg‘onish davri me’morchiligining cho‘qqisi.",
       "ru": "Главный храм католического мира и вершина архитектуры эпохи Возрождения.",
@@ -2787,6 +2956,10 @@
       "ru": "711 (основано)",
       "en": "711 (founded)"
     },
+    "years": [
+      711,
+      null
+    ],
     "short": {
       "uz": "Tog‘ yonbag‘ri bo‘ylab cho‘zilgan minglab qizil torii darvozalari bilan mashhur sintoiy ziyoratgoh.",
       "ru": "Синтоистское святилище, знаменитое тысячами красных ворот-тории, тянущихся по склону горы.",
@@ -2851,6 +3024,10 @@
       "ru": "С 1882 года (строительство продолжается)",
       "en": "Since 1882 (still under construction)"
     },
+    "years": [
+      1882,
+      null
+    ],
     "short": {
       "uz": "Antoni Gaudí loyihasi asosida bir asrdan ortiq qurilayotgan ajoyib bazilika.",
       "ru": "Удивительная базилика по проекту Антонио Гауди, которую строят уже больше века.",
@@ -2915,6 +3092,10 @@
       "ru": "XIII–XIV века",
       "en": "13th–14th centuries"
     },
+    "years": [
+      1200,
+      1399
+    ],
     "short": {
       "uz": "Andalusiyadagi Nasriylar sulolasining saroy va qal’a majmuasi — islom me’morchiligining nafis namunasi.",
       "ru": "Дворцово-крепостной комплекс династии Насридов в Андалусии — изысканный образец исламской архитектуры.",
@@ -2979,6 +3160,10 @@
       "ru": "XV–XVI века",
       "en": "15th–16th centuries"
     },
+    "years": [
+      1400,
+      1600
+    ],
     "short": {
       "uz": "Moskvaning tarixiy yuragi: Kreml devorlari, Avliyo Vasiliy sobori va keng maydon.",
       "ru": "Историческое сердце Москвы: стены Кремля, собор Василия Блаженного и просторная площадь.",
@@ -3043,6 +3228,10 @@
       "ru": "1406–1420",
       "en": "1406–1420"
     },
+    "years": [
+      1406,
+      1420
+    ],
     "short": {
       "uz": "Min va Sin sulolalari imperatorlarining saroy majmuasi — bugun dunyodagi eng mashhur muzeylardan biri.",
       "ru": "Дворцовый комплекс императоров династий Мин и Цин — сегодня один из самых известных музеев мира.",
@@ -3108,6 +3297,10 @@
       "ru": "1886",
       "en": "1886"
     },
+    "years": [
+      1886,
+      1886
+    ],
     "short": {
       "uz": "Fransiya xalqi tomonidan AQShga sovg‘a qilingan mis haykal — erkinlik va immigratsiya ramzi.",
       "ru": "Медная статуя, подаренная народом Франции США, — символ свободы и иммиграции.",
@@ -3172,6 +3365,10 @@
       "ru": "1922–1931",
       "en": "1922–1931"
     },
+    "years": [
+      1922,
+      1931
+    ],
     "short": {
       "uz": "Korkovado tog‘i cho‘qqisidagi qo‘llarini yoygan ulkan haykal — Rio-de-Janeyroning ramzi.",
       "ru": "Огромная статуя с раскинутыми руками на вершине горы Корковаду — символ Рио-де-Жанейро.",
@@ -3236,6 +3433,10 @@
       "ru": "1973",
       "en": "1973"
     },
+    "years": [
+      1959,
+      1973
+    ],
     "short": {
       "uz": "Yelkanlarga o‘xshash tomlari bilan mashhur XX asr me’morchiligining durdonasi.",
       "ru": "Шедевр архитектуры XX века, знаменитый крышами в форме парусов.",
@@ -3300,6 +3501,10 @@
       "ru": "2010",
       "en": "2010"
     },
+    "years": [
+      2004,
+      2010
+    ],
     "short": {
       "uz": "828 metrlik osmono‘par — 2010-yildan beri dunyodagi eng baland bino.",
       "ru": "Небоскрёб высотой 828 метров — самое высокое здание в мире с 2010 года.",
@@ -3364,6 +3569,10 @@
       "ru": "2012",
       "en": "2012"
     },
+    "years": [
+      2008,
+      2012
+    ],
     "short": {
       "uz": "634 metrlik teleminora — dunyodagi eng baland minora. Kuzatuv maydonchalaridan Tokio va ochiq havoda Fudzi tog‘i ko‘rinadi.",
       "ru": "Телебашня высотой 634 метра — самая высокая башня в мире. С её площадок видны Токио, а в ясную погоду — Фудзи.",
@@ -3428,6 +3637,10 @@
       "ru": "IX век",
       "en": "9th century"
     },
+    "years": [
+      800,
+      900
+    ],
     "short": {
       "uz": "Dunyodagi eng katta buddaviy ibodatxona. Pog‘onali terraslarida yuzlab Budda haykallari va stupalar bor.",
       "ru": "Крупнейший буддийский храм в мире; на его ступенчатых террасах — сотни статуй Будды и ступ.",
@@ -3492,6 +3705,7 @@
       "ru": "Природный (миллионы лет)",
       "en": "Natural (millions of years)"
     },
+    "years": null,
     "short": {
       "uz": "Kolorado daryosi millionlab yillar davomida o‘yib chiqqan ulkan kanyon — Yer tarixining ochiq kitobi.",
       "ru": "Гигантский каньон, который река Колорадо прорезала за миллионы лет, — открытая книга истории Земли.",
@@ -3556,6 +3770,7 @@
       "ru": "Природный (действующий вулкан)",
       "en": "Natural (active volcano)"
     },
+    "years": null,
     "short": {
       "uz": "Yaponiyaning eng baland cho‘qqisi (3776 m) va milliy ramzi — mukammal konus shaklidagi vulqon.",
       "ru": "Высочайшая вершина Японии (3776 м) и её национальный символ — вулкан идеальной конической формы.",
@@ -3620,6 +3835,7 @@
       "ru": "Природный",
       "en": "Natural"
     },
+    "years": null,
     "short": {
       "uz": "Zambezi daryosidagi ulkan sharshara — mahalliy nomi «Momaqaldiroqli tutun».",
       "ru": "Огромный водопад на реке Замбези; местное название — «Гремящий дым».",
@@ -3684,6 +3900,7 @@
       "ru": "Природный",
       "en": "Natural"
     },
+    "years": null,
     "short": {
       "uz": "Tropik o‘rmon qurshovidagi yuzlab sharsharalar tizimi. Eng kuchlisi — «Iblis tomog‘i».",
       "ru": "Система из сотен водопадов среди тропического леса; самый мощный — «Глотка дьявола».",
@@ -3748,6 +3965,7 @@
       "ru": "Природный (около 25 млн лет)",
       "en": "Natural (about 25 million years)"
     },
+    "years": null,
     "short": {
       "uz": "Dunyodagi eng chuqur va eng qadimiy ko‘l. Unda yer yuzidagi muzlamagan chuchuk suvning katta qismi jamlangan.",
       "ru": "Самое глубокое и древнее озеро в мире, хранящее значительную часть незамёрзшей пресной воды планеты.",
@@ -3812,6 +4030,10 @@
       "ru": "Природная; пещерные храмы — I тыс. н. э.",
       "en": "Natural; cave churches from the 1st millennium AD"
     },
+    "years": [
+      1,
+      1000
+    ],
     "short": {
       "uz": "«Pari mo‘rilari» deb ataluvchi g‘aroyib qoya ustunlari, g‘or shaharlar va havo sharlari mamlakati.",
       "ru": "Край причудливых скал — «каминов фей», пещерных городов и воздушных шаров.",
@@ -3876,6 +4098,10 @@
       "ru": "Примерно XIII–XVI века",
       "en": "About 13th–16th centuries"
     },
+    "years": [
+      1200,
+      1600
+    ],
     "short": {
       "uz": "Tinch okeanidagi olis oroldagi ulkan tosh boshlar — polineziyaliklar yaratgan sirli haykallar.",
       "ru": "Гигантские каменные головы на далёком острове в Тихом океане — загадочные статуи, созданные полинезийцами.",
@@ -3940,6 +4166,10 @@
       "ru": "С V века",
       "en": "From the 5th century"
     },
+    "years": [
+      400,
+      null
+    ],
     "short": {
       "uz": "Laguna orollarida qurilgan, ko‘chalari o‘rnida kanallar bo‘lgan afsonaviy shahar.",
       "ru": "Легендарный город на островах лагуны, где вместо улиц — каналы.",
@@ -4004,6 +4234,10 @@
       "ru": "С IX века",
       "en": "From the 9th century"
     },
+    "years": [
+      800,
+      null
+    ],
     "short": {
       "uz": "«Yuz minorali shahar» — gotika soborlari, qadimiy ko‘priklar va astronomik soat bilan mashhur.",
       "ru": "«Город ста шпилей», знаменитый готическими соборами, старинными мостами и астрономическими часами.",
@@ -4068,6 +4302,10 @@
       "ru": "XIII–XVII века",
       "en": "13th–17th centuries"
     },
+    "years": [
+      1200,
+      1700
+    ],
     "short": {
       "uz": "Adriatika sohilidagi qal’a devorlari bilan o‘ralgan shahar — «Adriatika marvaridi».",
       "ru": "Город на Адриатике, окружённый крепостными стенами, — «жемчужина Адриатики».",

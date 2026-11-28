@@ -301,3 +301,82 @@ body {
 .globe-wrap .gm {
   cursor: pointer;
 }
+
+/* Vaqt chizig'i: ikki tutqichli slayder (ikkita input bir-birining ustida) */
+.range-dual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  pointer-events: none;
+}
+.range-dual:focus {
+  outline: none;
+}
+.range-dual::-webkit-slider-runnable-track {
+  background: transparent;
+  height: 100%;
+}
+.range-dual::-moz-range-track {
+  background: transparent;
+}
+.range-dual::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  pointer-events: auto;
+  width: 22px;
+  height: 22px;
+  margin-top: 5px;
+  border-radius: 9999px;
+  background: var(--color-gold-light);
+  border: 3px solid #0b1430;
+  box-shadow: 0 0 0 1.5px var(--color-gold), 0 2px 8px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+}
+.range-dual::-moz-range-thumb {
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--color-gold-light);
+  border: 3px solid #0b1430;
+  box-shadow: 0 0 0 1.5px var(--color-gold), 0 2px 8px rgba(0, 0, 0, 0.5);
+  cursor: grab;
+}
+.range-dual:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--color-turquoise);
+}
+.range-dual:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--color-turquoise);
+}
+
+/* Sayohat pasporti: muhr */
+.stamp {
+  color: var(--c);
+  border: 2px dashed var(--c);
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 14%, transparent) 0%, transparent 70%);
+  box-shadow: inset 0 0 0 3px rgba(3, 5, 15, 0.6), inset 0 0 0 4.5px color-mix(in srgb, var(--c) 55%, transparent);
+}
+
+/* Globus: men borgan joy — kichik yashil belgi */
+.gm.is-visited::before {
+  content: '✓';
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  display: grid;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #5fd38d;
+  color: #03050f;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+}

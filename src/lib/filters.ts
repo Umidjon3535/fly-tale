@@ -1,5 +1,6 @@
 import type { Category, Continent, Lang, Place } from '../data/types';
 import { COUNTRY_CONTINENT, countryName } from '../data/countries';
+import { inYears } from './timeline';
 
 export interface FilterState {
   categories: Category[];
@@ -7,6 +8,8 @@ export interface FilterState {
   continent: Continent | '';
   favoritesOnly: boolean;
   unescoOnly: boolean;
+  /** Vaqt chizig'i: [dan, gacha] yil; null — davr filtri yo'q */
+  years: [number, number] | null;
 }
 
 export const EMPTY_FILTERS: FilterState = {
@@ -15,10 +18,12 @@ export const EMPTY_FILTERS: FilterState = {
   continent: '',
   favoritesOnly: false,
   unescoOnly: false,
+  years: null,
 };
 
 export function activeFilterCount(f: FilterState): number {
   return f.categories.length + (f.country ? 1 : 0) + (f.continent ? 1 : 0) + (f.favoritesOnly ? 1 : 0) + (f.unescoOnly ? 1 : 0);
+  // davr filtri alohida (Tarix paneli) — bu hisobga kirmaydi
 }
 
 export function applyFilters(places: Place[], f: FilterState, favorites: string[]): Place[] {
@@ -28,7 +33,8 @@ export function applyFilters(places: Place[], f: FilterState, favorites: string[
       (!f.country || p.country === f.country) &&
       (!f.continent || COUNTRY_CONTINENT[p.country] === f.continent) &&
       (!f.favoritesOnly || favorites.includes(p.id)) &&
-      (!f.unescoOnly || p.unesco),
+      (!f.unescoOnly || p.unesco) &&
+      (!f.years || inYears(p, f.years)),
   );
 }
 

@@ -11,6 +11,8 @@ import { Icon, type IconName } from '../lib/icons';
 import { countryTravel } from '../lib/tripCost';
 import { Gallery } from './Gallery';
 import { TripPlanner } from './TripPlanner';
+import { WeatherCard } from './WeatherCard';
+import type { TripPreset } from './BudgetFinder';
 
 export type PanelTab = 'info' | 'trip' | 'nearby';
 
@@ -19,8 +21,11 @@ interface Props {
   allPlaces: Place[];
   home: LatLng;
   initialTab?: PanelTab;
+  tripPreset?: TripPreset;
   isFavorite: boolean;
   inRoute: boolean;
+  isVisited: boolean;
+  onToggleVisited: () => void;
   reducedMotion: boolean;
   onToggleFavorite: () => void;
   onToggleRoute: () => void;
@@ -181,6 +186,7 @@ export function PlacePanel(props: Props) {
           {tab === 'info' && (
             <>
               <p className="text-[15px] leading-relaxed text-white/90">{tr(place.short)}</p>
+              <WeatherCard place={place} />
 
               {/* Sayohat bo'limiga katta, aniq yo'llanma */}
               <button
@@ -205,6 +211,7 @@ export function PlacePanel(props: Props) {
                 <ActionBtn icon={speech.speaking ? 'stop' : 'speaker'} label={speech.speaking ? t.stopListening : t.listen} onClick={listen} active={speech.speaking} />
                 <ActionBtn icon="heart" label={isFavorite ? t.unfavorite : t.favorite} onClick={onToggleFavorite} active={isFavorite} filledIcon={isFavorite} />
                 <ActionBtn icon="route" label={inRoute ? t.removeFromRoute : t.addToRoute} onClick={onToggleRoute} active={inRoute} />
+                <ActionBtn icon="pin" label={props.isVisited ? t.visitedYes : t.visitedMark} onClick={props.onToggleVisited} active={props.isVisited} />
                 <ActionBtn icon="share" label={t.share} onClick={share} />
                 <a href={`https://www.google.com/maps/search/?api=1&query=${place.lat},${place.lng}`} target="_blank" rel="noopener noreferrer" className="action-btn">
                   <Icon name="map" size={16} /> {t.maps}
@@ -246,7 +253,7 @@ export function PlacePanel(props: Props) {
             </>
           )}
 
-          {tab === 'trip' && <TripPlanner place={place} home={home} onToast={onToast} />}
+          {tab === 'trip' && <TripPlanner place={place} home={home} onToast={onToast} preset={props.tripPreset} />}
 
           {tab === 'nearby' && (
             <ul className="space-y-1.5">

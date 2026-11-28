@@ -5,7 +5,7 @@
  *  - boshqa so'rovlar (Wikimedia, shriftlar, dev server): o'zgarishsiz internetdan.
  * Yangi versiya chiqarganda CACHE nomini o'zgartiring.
  */
-const CACHE = 'flytale-v1';
+const CACHE = 'flytale-v2';
 const PRECACHE = ['/', '/manifest.webmanifest', '/favicon.svg', '/logo.svg', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {

@@ -100,7 +100,7 @@ export function Filters({ places, value, onChange, resultCount }: Props) {
         <span className="text-white/70" aria-live="polite">
           <b className="text-white">{resultCount}</b> {t.places}
         </span>
-        <button type="button" onClick={() => onChange(EMPTY_FILTERS)} className="rounded-lg px-3 py-1.5 text-turquoise hover:bg-white/10">
+        <button type="button" onClick={() => onChange({ ...EMPTY_FILTERS, years: value.years })} className="rounded-lg px-3 py-1.5 text-turquoise hover:bg-white/10">
           {t.reset}
         </button>
       </div>

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "silk-road",
+    "name": { "uz": "Buyuk Ipak yo‘li", "ru": "Великий шёлковый путь", "en": "The Great Silk Road" },
+    "era": { "uz": "mil. avv. II asr – XV asr", "ru": "II в. до н. э. – XV в.", "en": "2nd century BC – 15th century" },
+    "description": {
+      "uz": "Xitoyni O‘rta Osiyo, Eron va O‘rta yer dengizi bilan bog‘lagan savdo yo‘llari tarmog‘i. Bu yo‘l orqali ipak va ziravorlar bilan birga g‘oyalar, dinlar va ixtirolar ham tarqaldi. Samarqand, Buxoro va Marv uning eng muhim bekatlari edi.",
+      "ru": "Сеть торговых путей, соединявшая Китай со Средней Азией, Ираном и Средиземноморьем. Вместе с шёлком и пряностями по ней распространялись идеи, религии и изобретения. Самарканд, Бухара и Мерв были её важнейшими остановками.",
+      "en": "A network of trade routes linking China with Central Asia, Iran and the Mediterranean. Along with silk and spices it carried ideas, religions and inventions. Samarkand, Bukhara and Merv were among its most important stops."
+    },
+    "color": "#e2a63b",
+    "stops": ["terracotta-army", "mogao-caves", "kashgar-id-kah", "burana-tower", "registan", "poi-kalyan", "merv", "naqsh-e-jahan", "umayyad-mosque", "hagia-sophia", "venice"]
+  },
+  {
+    "id": "amir-temur",
+    "name": { "uz": "Amir Temur merosi", "ru": "Наследие Амира Тимура", "en": "The legacy of Amir Timur" },
+    "era": { "uz": "XIV–XV asrlar", "ru": "XIV–XV века", "en": "14th–15th centuries" },
+    "description": {
+      "uz": "Amir Temur va temuriylar davrida qurilgan obidalar: Shahrisabzdagi Oqsaroydan Samarqanddagi Go‘ri Amir maqbarasigacha, Turkistondagi Yassaviy maqbarasi va Ulug‘bek rasadxonasi.",
+      "ru": "Памятники эпохи Амира Тимура и Тимуридов: от Ак-Сарая в Шахрисабзе до мавзолея Гур-Эмир в Самарканде, мавзолей Ясави в Туркестане и обсерватория Улугбека.",
+      "en": "Monuments of the age of Amir Timur and the Timurids: from Ak-Saray in Shahrisabz to the Gur-e-Amir mausoleum in Samarkand, the Yasawi mausoleum in Turkistan and Ulugh Beg's observatory."
+    },
+    "color": "#1fb5c4",
+    "stops": ["ak-saray", "shah-i-zinda", "bibi-khanym", "yasawi-mausoleum", "gur-emir", "ulugh-beg-observatory", "registan"]
+  },
+  {
+    "id": "uzbekistan-pearls",
+    "name": { "uz": "O‘zbekiston durdonalari", "ru": "Жемчужины Узбекистана", "en": "Pearls of Uzbekistan" },
+    "era": { "uz": "IX–XX asrlar", "ru": "IX–XX века", "en": "9th–20th centuries" },
+    "description": {
+      "uz": "Klassik yo‘nalish: Toshkent — Samarqand — Buxoro — Xiva — Nukus. Mamlakatning eng mashhur tarixiy shaharlari bitta sayohatda.",
+      "ru": "Классический маршрут: Ташкент — Самарканд — Бухара — Хива — Нукус. Самые известные исторические города страны за одну поездку.",
+      "en": "The classic route: Tashkent — Samarkand — Bukhara — Khiva — Nukus. The country's most famous historic cities in one trip."
+    },
+    "color": "#5fd38d",
+    "stops": ["hazrati-imam", "registan", "gur-emir", "shah-i-zinda", "ark-bukhara", "poi-kalyan", "samanid-mausoleum", "itchan-kala", "savitsky-museum"]
+  },
+  {
+    "id": "ancient-world",
+    "name": { "uz": "Qadimgi dunyo bo‘ylab", "ru": "По древнему миру", "en": "Through the ancient world" },
+    "era": { "uz": "mil. avv. 3000 – milodiy 80", "ru": "3000 до н. э. – 80 н. э.", "en": "3000 BC – AD 80" },
+    "description": {
+      "uz": "Xronologik tartibdagi sayohat: Stounxenj va Giza piramidalaridan Persepol, Akropol, Petra va Terrakota armiyasi orqali Rim Kolizeyigacha.",
+      "ru": "Путешествие в хронологическом порядке: от Стоунхенджа и пирамид Гизы через Персеполь, Акрополь, Петру и Терракотовую армию до римского Колизея.",
+      "en": "A journey in chronological order: from Stonehenge and the pyramids of Giza through Persepolis, the Acropolis, Petra and the Terracotta Army to the Roman Colosseum."
+    },
+    "color": "#ff9f7a",
+    "stops": ["stonehenge", "giza-pyramids", "persepolis", "acropolis", "petra", "terracotta-army", "colosseum"]
+  },
+  {
+    "id": "new-seven-wonders",
+    "name": { "uz": "Dunyoning yangi 7 mo‘jizasi", "ru": "Новые семь чудес света", "en": "New Seven Wonders" },
+    "era": { "uz": "2007-yilda tanlangan", "ru": "Выбраны в 2007 году", "en": "Chosen in 2007" },
+    "description": {
+      "uz": "2007-yilda xalqaro ovoz berish natijasida tanlangan yetti obida: Buyuk Xitoy devori, Petra, Kolizey, Chichen-Itsa, Machu-Pikchu, Qutqaruvchi Iso haykali va Toj Mahal.",
+      "ru": "Семь памятников, выбранных по итогам международного голосования в 2007 году: Великая Китайская стена, Петра, Колизей, Чичен-Ица, Мачу-Пикчу, статуя Христа-Искупителя и Тадж-Махал.",
+      "en": "Seven monuments chosen by an international vote in 2007: the Great Wall of China, Petra, the Colosseum, Chichen Itza, Machu Picchu, Christ the Redeemer and the Taj Mahal."
+    },
+    "color": "#b48cff",
+    "stops": ["great-wall", "taj-mahal", "petra", "colosseum", "chichen-itza", "machu-picchu", "christ-the-redeemer"]
+  }
+]

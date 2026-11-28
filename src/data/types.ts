@@ -21,6 +21,11 @@ export interface Place {
   category: Category;
   /** Qurilgan davri yoki yili (matn ko'rinishida) */
   era: L10n;
+  /**
+   * Vaqt chizig'i uchun yillar: [boshlanish, tugash]. Manfiy — miloddan avvalgi.
+   * tugash null — hozirgacha (muzey, shahar). Tabiat obyektlari uchun null.
+   */
+  years?: [number, number | null] | null;
   unesco: boolean;
   short: L10n;
   history: L10n;
@@ -54,35 +59,59 @@ export interface WikiImage {
 /** O'zbekiston fuqarolari uchun viza holati */
 export type VisaStatus = 'domestic' | 'free' | 'evisa' | 'required' | 'check';
 
+export type TravelStyle = 'budget' | 'standard' | 'comfort';
+export const TRAVEL_STYLES: TravelStyle[] = ['budget', 'standard', 'comfort'];
+
 export interface CountryTravel {
   visa: VisaStatus;
   visaType?: 'schengen';
   visaUrl?: string;
-  /** 1 — arzon, 4 — qimmat (taxminiy kunlik xarajat darajasi) */
+  /** Viza to'lovi, 1 kishi, USD (noma'lum bo'lsa yo'q) */
+  visaFee?: number;
+  /** 1 — arzon, 4 — qimmat (transfer va kirish chiptalari darajasi) */
   costLevel: 1 | 2 | 3 | 4;
+  /** Bir xona, bir kecha (2 kishilik), USD */
+  hotel: Record<TravelStyle, number>;
+  /** Ovqat, 1 kishi, 1 kun, USD */
+  food: Record<TravelStyle, number>;
+  /** Mahalliy transport va mayda xarajatlar, 1 kishi, 1 kun, USD */
+  local: number;
 }
-
-export type TravelStyle = 'budget' | 'standard' | 'comfort';
 
 export interface Origin {
   airport: string;
   lat: number;
   lng: number;
   name: L10n;
+  /** Shu aeroportdan to'g'ridan-to'g'ri reys bor yo'nalishlar (Toshkent orqali o'tmaydi) */
+  direct?: string[];
+}
+
+export interface CostModel {
+  /** Toshkentdan borib-kelish, 1 kishi, [min, max] USD */
+  fares: Record<string, [number, number]>;
+  flight: { base: number; perKm: number; low: number; high: number };
+  feeder: { min: number; max: number };
+  ground: { base: number; perKm: number; low: number; high: number };
+  groundMaxKm: number;
+  groundAbroad: { countries: string[]; maxKm: number };
+  /** Oy bo'yicha koeffitsient, 0 — yanvar */
+  seasonality: number[];
+  /** Jo'nashgacha qolgan kun < days bo'lsa — k */
+  leadTime: { days: number; k: number }[];
+  transferByLevel: Record<string, number>;
+  insurancePerDay: Record<TravelStyle, number>;
+  entryByLevel: Record<Category, number[]>;
+  contingency: number;
 }
 
 export interface TravelData {
   lastReviewed: string;
   currency: string;
+  /** Zaxira kurs; ilova ochilganda CBU'dan yangilanadi */
   usdToUzs: number | null;
   origins: Origin[];
-  costModel: {
-    dailyByLevel: Record<string, Record<TravelStyle, number>>;
-    flight: { base: number; perKm: number; low: number; high: number };
-    ground: { base: number; perKm: number; low: number; high: number };
-    groundMaxKm: number;
-    contingency: number;
-  };
+  costModel: CostModel;
   countries: Record<string, CountryTravel>;
 }
 
@@ -100,4 +129,16 @@ export interface Partner {
   website?: string;
   /** Loyiha tomonidan tekshirilgan hamkor */
   verified: boolean;
+}
+
+/** Tarixiy marshrut (journeys.json) */
+export interface Journey {
+  id: string;
+  name: L10n;
+  era: L10n;
+  description: L10n;
+  /** Yoy rangi */
+  color: string;
+  /** Joylar ketma-ketligi (places.json dagi id lar) */
+  stops: string[];
 }

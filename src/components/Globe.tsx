@@ -33,6 +33,20 @@ interface Props {
   offset?: [number, number];
   showAtmosphere?: boolean;
   showGraticules?: boolean;
+  /** Foydalanuvchi borgan joylar (yashil belgi) */
+  visitedIds?: string[];
+  /** Tarixiy marshrut yoylari (animatsiyali punktir) */
+  arcs?: GlobeArc[];
+  /** Animatsiyasiz rejim: yoylar harakatlanmaydi */
+  staticArcs?: boolean;
+}
+
+export interface GlobeArc {
+  startLat: number;
+  startLng: number;
+  endLat: number;
+  endLng: number;
+  color: string;
 }
 
 const IS_MOBILE = typeof window !== 'undefined' && (window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768);
@@ -120,8 +134,11 @@ function altBucket(alt: number) {
   return Math.round(Math.log2(Math.max(alt, 0.005)) * 3);
 }
 
+const NO_ARCS: GlobeArc[] = [];
+const NO_IDS: string[] = [];
+
 export const Globe = forwardRef<GlobeHandle, Props>(function Globe(
-  { places, selectedId, lightMode, autoRotate, lang, name, clusterLabel, onPlaceClick, onReady, offset = [0, 0], showAtmosphere = true, showGraticules = false },
+  { places, selectedId, lightMode, autoRotate, lang, name, clusterLabel, onPlaceClick, onReady, offset = [0, 0], showAtmosphere = true, showGraticules = false, arcs = NO_ARCS, staticArcs = false, visitedIds = NO_IDS },
   ref,
 ) {
   const globeRef = useRef<GlobeMethods | undefined>(undefined);
@@ -133,6 +150,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(
   const autoRotateRef = useRef(autoRotate);
   const resumeTimer = useRef<number | undefined>(undefined);
   const selectedIdRef = useRef(selectedId);
+  const visitedRef = useRef(new Set(visitedIds));
 
   // Eng so'nggi callback'larni ref'da saqlaymiz — HTML elementlar qayta yaratilmasligi uchun
   const handlers = useRef({ onPlaceClick, name, clusterLabel });
@@ -273,7 +291,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(
     if (cl.places.length === 1) {
       const p = cl.places[0];
       const label = `${nm(p)} — ${countryName(p.country, lang)}`;
-      el.className = 'gm' + (p.country === 'UZ' ? ' gm-uz' : '') + (p.id === selectedIdRef.current ? ' is-selected' : '');
+      el.className = 'gm' + (p.country === 'UZ' ? ' gm-uz' : '') + (p.id === selectedIdRef.current ? ' is-selected' : '') + (visitedRef.current.has(p.id) ? ' is-visited' : '');
       el.style.setProperty('--c', CATEGORY_COLOR[p.category]);
       el.setAttribute('aria-label', label);
       el.innerHTML = `<span class="gm-pulse"></span><span class="gm-dot"></span><span class="gm-tip" role="presentation"><b></b><small></small></span>`;
@@ -313,6 +331,11 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(
     elementsRef.current.forEach((el, id) => el.classList.toggle('is-selected', id === selectedId));
   }, [selectedId]);
 
+  useEffect(() => {
+    visitedRef.current = new Set(visitedIds);
+    elementsRef.current.forEach((el, id) => el.classList.toggle('is-visited', visitedRef.current.has(id)));
+  }, [visitedIds]);
+
   // Globusning orqa tomonidagi nuqtalarni yashiramiz (chizilmaydi, Tab bilan ham tanlanmaydi)
   const visibilityModifier = useCallback((el: HTMLElement, visible: boolean) => {
     el.classList.toggle('is-hidden', !visible);
@@ -343,6 +366,14 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(
       htmlElement={makeElement}
       htmlElementVisibilityModifier={visibilityModifier}
       htmlTransitionDuration={0}
+      arcsData={arcs}
+      arcColor={(d: object) => (d as GlobeArc).color}
+      arcAltitudeAutoScale={0.35}
+      arcStroke={IS_MOBILE ? 0.5 : 0.7}
+      arcDashLength={0.45}
+      arcDashGap={0.15}
+      arcDashAnimateTime={staticArcs ? 0 : 2600}
+      arcsTransitionDuration={staticArcs ? 0 : 700}
     />
   );
 });
