@@ -236,7 +236,7 @@ function Dashboard({ email }: { email: string }) {
 
   return (
     <div className="mx-auto max-w-6xl p-4 md:p-6">
-      <header className="mb-4 flex flex-wrap items-center gap-3">
+      <header className="mb-6 flex flex-wrap items-center gap-3 border-b border-white/10 pb-4">
         <h1 className="font-display text-xl">
           <span className="text-white">Fly</span>
           <span className="text-gradient">Tale</span> <span className="text-white/60">· admin</span>
@@ -257,10 +257,12 @@ function Dashboard({ email }: { email: string }) {
             </button>
           ))}
         </nav>
-        <span className="ml-auto text-xs text-white/50">{email}</span>
-        <a href="/" className="action-btn">Sayt ↗</a>
-        <button type="button" onClick={() => setPwOpen(!pwOpen)} className="action-btn">Parolni o‘zgartirish</button>
-        <button type="button" onClick={() => supabase.auth.signOut()} className="action-btn">Chiqish</button>
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <span className="hidden text-xs text-white/50 md:inline">{email}</span>
+          <a href="/" target="_blank" rel="noopener noreferrer" className="action-btn">Sayt ↗</a>
+          <button type="button" onClick={() => setPwOpen(!pwOpen)} aria-expanded={pwOpen} className={`action-btn ${pwOpen ? 'is-active' : ''}`}>Parolni o‘zgartirish</button>
+          <button type="button" onClick={() => supabase.auth.signOut()} className="action-btn">Chiqish</button>
+        </div>
       </header>
 
       {pwOpen && <ChangePassword onDone={(ok, text) => { flash(ok, text); if (ok) setPwOpen(false); }} />}
@@ -297,17 +299,32 @@ function Dashboard({ email }: { email: string }) {
         ) : null
       ) : tab === 'places' ? (
         <section className="space-y-3">
-          <div className="flex flex-wrap gap-2">
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Qidirish: nomi, ID yoki mamlakat kodi" className={inputCls + ' max-w-sm'} />
-            <button type="button" onClick={() => setEditPlace({ row: null, isNew: true })} className="btn-primary">+ Yangi joy</button>
-            <button type="button" onClick={importJson} disabled={saving || !places} className="action-btn">places.json dan import</button>
-          </div>
-          {places && places.length === 0 && (
-            <p className="rounded-xl border border-dashed border-white/20 p-4 text-sm text-white/70">
-              Baza bo‘sh — sayt hozir places.json dan ishlayapti. «places.json dan import» tugmasini bir marta bosing, keyin joylarni shu yerda tahrirlaysiz.
-            </p>
+          {places && places.length === 0 ? (
+            <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed border-white/20 bg-white/[0.03] px-6 py-12 text-center">
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-gold/15 text-2xl" aria-hidden="true">🗺️</span>
+              <div className="max-w-md space-y-1">
+                <p className="font-display text-lg text-white">Baza hozircha bo‘sh</p>
+                <p className="text-sm text-white/65">
+                  Sayt hozir places.json faylidagi joylar bilan ishlayapti. Ularni bazaga bir marta ko‘chiring — keyin hammasini shu yerda tahrirlaysiz.
+                </p>
+              </div>
+              <div className="flex flex-wrap justify-center gap-2">
+                <button type="button" onClick={importJson} disabled={saving} className="btn-primary">
+                  {saving ? 'Ko‘chirilmoqda…' : 'places.json dan import qilish'}
+                </button>
+                <button type="button" onClick={() => setEditPlace({ row: null, isNew: true })} className="action-btn h-11">+ Yangi joy</button>
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center gap-2">
+              <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Qidirish: nomi, ID yoki mamlakat kodi" className={inputCls + ' h-11 min-w-0 flex-1 sm:max-w-sm'} />
+              <button type="button" onClick={() => setEditPlace({ row: null, isNew: true })} className="btn-primary whitespace-nowrap">+ Yangi joy</button>
+              <button type="button" onClick={importJson} disabled={saving || !places} className="action-btn h-11 whitespace-nowrap">places.json dan import</button>
+              {places && <span className="ml-auto text-xs text-white/50">{filtered.length} / {places.length}</span>}
+            </div>
           )}
-          <ul className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/10">
+          {places === null && <p className="text-sm text-white/50">Yuklanmoqda…</p>}
+          {filtered.length > 0 && <ul className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/10">
             {filtered.map((r) => (
               <li key={r.id}>
                 <button type="button" onClick={() => setEditPlace({ row: r, isNew: false })} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-white/[0.05]">
@@ -320,13 +337,24 @@ function Dashboard({ email }: { email: string }) {
                 </button>
               </li>
             ))}
-          </ul>
+          </ul>}
+          {places && places.length > 0 && filtered.length === 0 && <p className="text-sm text-white/55">«{query}» bo‘yicha hech narsa topilmadi.</p>}
         </section>
       ) : (
         <section className="space-y-3">
-          <button type="button" onClick={() => setEditPartner({ row: null, isNew: true })} className="btn-primary">+ Yangi hamkor</button>
-          {partners && partners.length === 0 && <p className="text-sm text-white/60">Hali hamkor yo‘q.</p>}
-          <ul className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/10">
+          {partners && partners.length === 0 ? (
+            <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed border-white/20 bg-white/[0.03] px-6 py-12 text-center">
+              <span className="grid h-14 w-14 place-items-center rounded-full bg-turquoise/15 text-2xl" aria-hidden="true">🤝</span>
+              <div className="max-w-md space-y-1">
+                <p className="font-display text-lg text-white">Hali hamkor yo‘q</p>
+                <p className="text-sm text-white/65">Turoperator qo‘shsangiz, u tanlangan yo‘nalishlar bo‘yicha joy panelidagi «Hamkor kompaniyalar» bo‘limida chiqadi.</p>
+              </div>
+              <button type="button" onClick={() => setEditPartner({ row: null, isNew: true })} className="btn-primary">+ Yangi hamkor</button>
+            </div>
+          ) : (
+            <button type="button" onClick={() => setEditPartner({ row: null, isNew: true })} className="btn-primary">+ Yangi hamkor</button>
+          )}
+          {!!partners?.length && <ul className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/10">
             {partners?.map((r) => (
               <li key={r.id}>
                 <button type="button" onClick={() => setEditPartner({ row: r, isNew: false })} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-white/[0.05]">
@@ -337,7 +365,7 @@ function Dashboard({ email }: { email: string }) {
                 </button>
               </li>
             ))}
-          </ul>
+          </ul>}
         </section>
       )}
     </div>
