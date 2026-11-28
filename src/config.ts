@@ -4,7 +4,7 @@
  */
 export const CONTACT = {
   /** Telegram username, @ belgisisiz. Masalan: "flytale_uz" */
-  telegram: '',
+  telegram: 'Umidjon5335',
   email: '',
   phone: '',
 };

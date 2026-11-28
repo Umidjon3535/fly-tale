@@ -267,16 +267,6 @@ export function TripPlanner({ place, home, onToast, preset }: Props) {
             <a className="action-btn mt-3" target="_blank" rel="noopener noreferrer" href={operatorsSearchUrl}>
               <Icon name="search" size={16} /> {t.findOperators}
             </a>
-            {(CONTACT.telegram || CONTACT.email) && (
-              <a
-                href={CONTACT.telegram ? `https://t.me/${CONTACT.telegram}` : `mailto:${CONTACT.email}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 block text-xs font-semibold text-turquoise hover:underline"
-              >
-                {t.becomePartner} →
-              </a>
-            )}
           </div>
         ) : (
           <ul className="space-y-2">
@@ -312,6 +302,16 @@ export function TripPlanner({ place, home, onToast, preset }: Props) {
             {t.requestCopy}
           </button>
         </div>
+        {(CONTACT.telegram || CONTACT.email) && (
+          <a
+            href={CONTACT.telegram ? `https://t.me/${CONTACT.telegram}` : `mailto:${CONTACT.email}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-3 block text-center text-xs font-semibold text-turquoise hover:underline"
+          >
+            {t.becomePartner} →
+          </a>
+        )}
       </section>
     </div>
   );
