@@ -4840,5 +4840,288 @@
       "marco polo",
       "акко"
     ]
+  },
+  {
+    "hours": null,
+    "price": null,
+    "id": "afrasiyab",
+    "country": "UZ",
+    "city": {
+      "uz": "Samarqand",
+      "ru": "Самарканд",
+      "en": "Samarkand"
+    },
+    "lat": 39.6735,
+    "lng": 66.9895,
+    "category": "historic",
+    "unesco": true,
+    "name": {
+      "uz": "Afrosiyob shahar xarobalari va muzeyi",
+      "ru": "Городище и музей Афрасиаб",
+      "en": "Afrasiyab Settlement and Museum"
+    },
+    "era": {
+      "uz": "mil. avv. VII–VI asrlar – 1220-yil",
+      "ru": "VII–VI вв. до н. э. – 1220 г.",
+      "en": "7th–6th century BC – 1220"
+    },
+    "years": [
+      -650,
+      1220
+    ],
+    "short": {
+      "uz": "Qadimgi Samarqand — Marokanda shu tepaliklarda joylashgan. Muzeyda VII asrga oid mashhur «Elchilar devoriy surati» saqlanadi.",
+      "ru": "На этих холмах стоял древний Самарканд — Мараканда. В музее хранится знаменитая настенная роспись VII века «Послы».",
+      "en": "Ancient Samarkand — Maracanda — stood on these hills. The museum keeps the famous 7th-century “Ambassadors” wall painting."
+    },
+    "history": {
+      "uz": "Afrosiyob — hozirgi Samarqandning shimoli-sharqidagi keng tepalik. Bu yerda ikki ming yildan ortiq davr mobaynida shahar mavjud bo‘lgan. Aleksandr Makedonskiy zabt etgan Marokanda ham shu yer edi. 1220-yilda mo‘g‘ullar bosqinidan keyin shahar tashlab ketilgan va Samarqand janubroqda qayta qurilgan. Arxeologik qazishmalarda topilgan devoriy suratlarda So‘g‘d hukmdori Varxumon huzuriga kelgan elchilar tasvirlangan.",
+      "ru": "Афрасиаб — обширное городище к северо-востоку от современного Самарканда. Город существовал здесь более двух тысяч лет; именно эту Мараканду завоевал Александр Македонский. После монгольского нашествия 1220 года город был заброшен, и Самарканд отстроили южнее. На найденных при раскопках настенных росписях изображены послы при дворе согдийского правителя Вархумана.",
+      "en": "Afrasiyab is a large site to the north-east of modern Samarkand. A city stood here for more than two thousand years — this was the Maracanda conquered by Alexander the Great. After the Mongol invasion of 1220 it was abandoned and Samarkand was rebuilt further south. Wall paintings found in excavations show envoys at the court of the Sogdian ruler Varkhuman."
+    },
+    "facts": [
+      {
+        "uz": "Afrosiyob «Samarqand — madaniyatlar chorrahasi» nomi bilan UNESCO Jahon merosi ro‘yxatiga kiritilgan hududning bir qismi.",
+        "ru": "Афрасиаб входит в объект Всемирного наследия ЮНЕСКО «Самарканд — перекрёсток культур».",
+        "en": "Afrasiyab is part of the UNESCO World Heritage site “Samarkand – Crossroad of Cultures”."
+      },
+      {
+        "uz": "Devoriy suratlarda turli mamlakatlardan kelgan elchilar, karvonlar va qayiqdagi sayr manzaralari bor.",
+        "ru": "На росписях — послы из разных стран, караваны и сцена прогулки на лодке.",
+        "en": "The murals show envoys from different lands, caravans and a boat procession."
+      },
+      {
+        "uz": "Yaqin atrofda Shohi Zinda ansambli va Ulug‘bek rasadxonasi joylashgan.",
+        "ru": "Рядом находятся ансамбль Шахи-Зинда и обсерватория Улугбека.",
+        "en": "The Shah-i-Zinda ensemble and Ulugh Beg's observatory are nearby."
+      }
+    ],
+    "bestSeason": {
+      "uz": "Aprel–may va sentabr–oktabr",
+      "ru": "Апрель–май и сентябрь–октябрь",
+      "en": "April–May and September–October"
+    },
+    "airport": "SKD",
+    "wikimediaQuery": "Afrasiyab Samarkand",
+    "tags": [
+      "samarkand",
+      "samarqand",
+      "maracanda",
+      "sogdian",
+      "museum",
+      "афрасиаб"
+    ]
+  },
+  {
+    "hours": null,
+    "price": null,
+    "id": "kok-gumbaz",
+    "country": "UZ",
+    "city": {
+      "uz": "Shahrisabz",
+      "ru": "Шахрисабз",
+      "en": "Shahrisabz"
+    },
+    "lat": 39.0496,
+    "lng": 66.8322,
+    "category": "religious",
+    "unesco": true,
+    "name": {
+      "uz": "Ko‘k Gumbaz masjidi",
+      "ru": "Мечеть Кок-Гумбаз",
+      "en": "Kok Gumbaz Mosque"
+    },
+    "era": {
+      "uz": "1435–1436",
+      "ru": "1435–1436",
+      "en": "1435–1436"
+    },
+    "years": [
+      1435,
+      1436
+    ],
+    "short": {
+      "uz": "Ulug‘bek otasi Shohrux xotirasiga qurdirgan, ko‘k gumbazli jome masjidi — Shahrisabzning Temuriylar davri durdonasi.",
+      "ru": "Соборная мечеть с синим куполом, построенная Улугбеком в память об отце Шахрухе, — жемчужина тимуридского Шахрисабза.",
+      "en": "A blue-domed Friday mosque built by Ulugh Beg in memory of his father Shahrukh — a Timurid jewel of Shahrisabz."
+    },
+    "history": {
+      "uz": "Shahrisabz (qadimgi Kesh) — Amir Temurning ona shahri. Ko‘k Gumbaz masjidini Temurning nabirasi Mirzo Ulug‘bek qurdirgan. Masjid «Do‘rut tilovat» majmuasi tarkibida bo‘lib, uning ro‘parasida Temur oilasi a’zolari dafn etilgan maqbaralar bor. Shahrisabzning tarixiy markazi UNESCO Jahon merosi ro‘yxatiga kiritilgan.",
+      "ru": "Шахрисабз (древний Кеш) — родной город Амира Тимура. Мечеть Кок-Гумбаз построил внук Тимура Мирзо Улугбек. Она входит в комплекс Дорут-Тиловат, напротив которого находятся мавзолеи членов семьи Тимура. Исторический центр Шахрисабза включён в список Всемирного наследия ЮНЕСКО.",
+      "en": "Shahrisabz (ancient Kesh) is the hometown of Amir Timur. The Kok Gumbaz mosque was built by Timur's grandson Mirzo Ulugh Beg. It is part of the Dorut Tilovat complex, facing mausoleums of members of Timur's family. The historic centre of Shahrisabz is a UNESCO World Heritage site."
+    },
+    "facts": [
+      {
+        "uz": "«Ko‘k Gumbaz» — «ko‘k gumbaz» degan ma’noni anglatadi.",
+        "ru": "«Кок-Гумбаз» означает «синий купол».",
+        "en": "“Kok Gumbaz” simply means “blue dome”."
+      },
+      {
+        "uz": "Masjid Oqsaroy xarobalaridan bir necha yuz metr janubda joylashgan.",
+        "ru": "Мечеть находится в нескольких сотнях метров к югу от руин Ак-Сарая.",
+        "en": "The mosque stands a few hundred metres south of the ruins of Ak-Saray."
+      },
+      {
+        "uz": "Shahrisabz Samarqanddan tog‘ dovoni orqali avtomobilda bir necha soatlik yo‘lda.",
+        "ru": "Шахрисабз в нескольких часах езды от Самарканда через горный перевал.",
+        "en": "Shahrisabz is a few hours' drive from Samarkand over a mountain pass."
+      }
+    ],
+    "bestSeason": {
+      "uz": "Aprel–may va sentabr–oktabr",
+      "ru": "Апрель–май и сентябрь–октябрь",
+      "en": "April–May and September–October"
+    },
+    "airport": "SKD",
+    "wikimediaQuery": "Kok Gumbaz mosque Shahrisabz",
+    "tags": [
+      "shahrisabz",
+      "kesh",
+      "ulugh beg",
+      "timurid",
+      "mosque",
+      "шахрисабз"
+    ]
+  },
+  {
+    "hours": null,
+    "price": null,
+    "id": "nurata-chashma",
+    "country": "UZ",
+    "city": {
+      "uz": "Nurota",
+      "ru": "Нурата",
+      "en": "Nurata"
+    },
+    "lat": 40.5617,
+    "lng": 65.6886,
+    "category": "religious",
+    "unesco": false,
+    "name": {
+      "uz": "Nurota Chashma majmuasi",
+      "ru": "Комплекс Чашма в Нурате",
+      "en": "Nurata Chashma Complex"
+    },
+    "era": {
+      "uz": "Qadimgi qal’a — mil. avv. IV asr; majmua — keyingi asrlar",
+      "ru": "Древняя крепость — IV в. до н. э.; комплекс — более поздние века",
+      "en": "Ancient fortress — 4th century BC; complex — later centuries"
+    },
+    "years": [
+      -330,
+      1900
+    ],
+    "short": {
+      "uz": "Muqaddas buloq, uning atrofidagi masjidlar va tepalikdagi qadimgi qal’a xarobalari — ziyoratchilar va sayyohlar sevgan go‘sha.",
+      "ru": "Священный источник, мечети вокруг него и руины древней крепости на холме — место паломников и путешественников.",
+      "en": "A sacred spring, the mosques around it and the ruins of an ancient fortress on the hill — loved by pilgrims and travellers alike."
+    },
+    "history": {
+      "uz": "Nurota Qizilqum cho‘li chetida, Nurota tog‘lari etagida joylashgan. An’anaga ko‘ra, tepalikdagi qal’ani Aleksandr Makedonskiy qurdirgan. Qal’a ostidagi buloq («chashma») qadimdan muqaddas hisoblanadi, uning atrofida masjid va ziyoratgohlar qurilgan. Buloq suvidagi baliqlar ushlanmaydi va ziyoratchilar ularni boqib turishadi.",
+      "ru": "Нурата лежит на краю пустыни Кызылкум, у подножия Нуратинских гор. По преданию, крепость на холме основал Александр Македонский. Источник («чашма») у её подножия издавна считается святым; вокруг него построены мечеть и места поклонения. Рыбу в источнике не ловят — паломники её кормят.",
+      "en": "Nurata lies at the edge of the Kyzylkum desert, at the foot of the Nuratau mountains. Tradition holds that the hilltop fortress was founded by Alexander the Great. The spring (“chashma”) below it has long been considered holy, and a mosque and shrines were built around it. The fish in the spring are never caught — pilgrims feed them instead."
+    },
+    "facts": [
+      {
+        "uz": "Nurota yaqinidagi Aydarko‘l ko‘li va cho‘ldagi o‘tov lagerlari sayyohlar orasida mashhur.",
+        "ru": "Рядом с Нуратой популярны озеро Айдаркуль и юртовые лагеря в пустыне.",
+        "en": "Lake Aydarkul and desert yurt camps near Nurata are popular with travellers."
+      },
+      {
+        "uz": "Qadimgi yer osti suv kanallari (koriz) qoldiqlarini shu atrofda ko‘rish mumkin.",
+        "ru": "В округе сохранились остатки древних подземных водоводов (кяризов).",
+        "en": "Remains of ancient underground water channels (karez) survive in the area."
+      },
+      {
+        "uz": "Nurota shahri kashtachilik (so‘zana) an’analari bilan ham tanilgan.",
+        "ru": "Нурата также известна традициями вышивки (сюзане).",
+        "en": "Nurata is also known for its suzani embroidery traditions."
+      }
+    ],
+    "bestSeason": {
+      "uz": "Aprel–may va sentabr–oktabr",
+      "ru": "Апрель–май и сентябрь–октябрь",
+      "en": "April–May and September–October"
+    },
+    "airport": "NVI",
+    "wikimediaQuery": "Nurata",
+    "tags": [
+      "nurata",
+      "nurota",
+      "alexander",
+      "spring",
+      "navoi",
+      "нурата"
+    ]
+  },
+  {
+    "hours": null,
+    "price": null,
+    "id": "kokand-jome",
+    "country": "UZ",
+    "city": {
+      "uz": "Qo‘qon",
+      "ru": "Коканд",
+      "en": "Kokand"
+    },
+    "lat": 40.5286,
+    "lng": 70.9425,
+    "category": "religious",
+    "unesco": false,
+    "name": {
+      "uz": "Qo‘qon Jome masjidi",
+      "ru": "Джума-мечеть в Коканде",
+      "en": "Kokand Jami Mosque"
+    },
+    "era": {
+      "uz": "XIX asr boshi",
+      "ru": "Начало XIX века",
+      "en": "Early 19th century"
+    },
+    "years": [
+      1800,
+      1820
+    ],
+    "short": {
+      "uz": "Qo‘qon xonligi davridagi katta jome masjidi — o‘ymakor yog‘och ustunli keng ayvoni bilan mashhur.",
+      "ru": "Большая соборная мечеть эпохи Кокандского ханства, знаменитая просторным айваном на резных деревянных колоннах.",
+      "en": "A large Friday mosque from the era of the Kokand Khanate, famous for its broad porch on carved wooden columns."
+    },
+    "history": {
+      "uz": "Masjid XIX asr boshida Qo‘qon xoni Umarxon davrida qurilgan. Uning uzun ayvoni o‘nlab o‘ymakor yog‘och ustunlarga tayanadi, shifti esa rang-barang naqshlar bilan bezatilgan. Hovlida baland minora turadi. Bugun masjid Qo‘qonning eng mashhur tarixiy obidalaridan biri hisoblanadi.",
+      "ru": "Мечеть построена в начале XIX века при кокандском хане Умар-хане. Её длинный айван опирается на десятки резных деревянных колонн, а потолок расписан яркими орнаментами. Во дворе стоит высокий минарет. Сегодня это один из самых известных памятников Коканда.",
+      "en": "The mosque was built in the early 19th century under Umar Khan of Kokand. Its long porch rests on dozens of carved wooden columns, and the ceiling is painted with bright ornaments. A tall minaret stands in the courtyard. Today it is one of Kokand's best-known landmarks."
+    },
+    "facts": [
+      {
+        "uz": "Ustunlar Hindistondan keltirilgan qizil yog‘ochdan ishlangan, degan rivoyat bor.",
+        "ru": "По преданию, колонны сделаны из красного дерева, привезённого из Индии.",
+        "en": "Legend says the columns were made of red wood brought from India."
+      },
+      {
+        "uz": "Qo‘qon Farg‘ona vodiysining g‘arbida, Toshkentdan poyezdda bir necha soatlik yo‘lda.",
+        "ru": "Коканд лежит на западе Ферганской долины, в нескольких часах езды на поезде от Ташкента.",
+        "en": "Kokand lies in the west of the Fergana Valley, a few hours by train from Tashkent."
+      },
+      {
+        "uz": "Yaqin atrofda Xudoyorxon saroyi joylashgan.",
+        "ru": "Неподалёку находится дворец Худояр-хана.",
+        "en": "Khudayar Khan's palace is nearby."
+      }
+    ],
+    "bestSeason": {
+      "uz": "Aprel–may va sentabr–oktabr",
+      "ru": "Апрель–май и сентябрь–октябрь",
+      "en": "April–May and September–October"
+    },
+    "airport": "FEG",
+    "wikimediaQuery": "Juma Mosque Kokand",
+    "tags": [
+      "kokand",
+      "qoqon",
+      "fergana",
+      "mosque",
+      "коканд"
+    ]
   }
 ]

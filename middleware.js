@@ -55,9 +55,27 @@ function setMeta(html, attr, key, value) {
   return re.test(html) ? html.replace(re, tag) : html.replace('</head>', `    ${tag}\n  </head>`);
 }
 
+/** Admin panelda qo'shilgan (places.json da yo'q) joyni Supabase'dan olish */
+async function placeFromSupabase(id) {
+  const base = process.env.VITE_SUPABASE_URL;
+  const key = process.env.VITE_SUPABASE_KEY;
+  if (!base || !key || !/^[a-z0-9-]+$/.test(id)) return null;
+  try {
+    const res = await fetch(`${base}/rest/v1/places?select=data&published=is.true&id=eq.${id}`, {
+      headers: { apikey: key },
+      signal: AbortSignal.timeout(1500),
+    });
+    if (!res.ok) return null;
+    return (await res.json())[0]?.data ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export default async function middleware(request) {
   const url = new URL(request.url);
-  const place = byId.get(url.searchParams.get('place') ?? '');
+  const id = url.searchParams.get('place') ?? '';
+  const place = id ? (byId.get(id) ?? (await placeFromSupabase(id))) : null;
   if (!place) return; // oddiy kirish — o'zgarishsiz, kechikishsiz
   // Ichki so'rovning o'zi middleware'ga qaytib kelmasligi uchun /index.html dan olamiz
   // Himoyalangan (preview) deploy'larda ruxsat cookie'si va bypass sarlavhasini uzatamiz

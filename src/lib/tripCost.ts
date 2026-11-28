@@ -1,10 +1,22 @@
 import partnersRaw from '../data/partners.json';
 import travelRaw from '../data/travel.json';
 import type { CountryTravel, Lang, Origin, Partner, Place, TravelData, TravelStyle } from '../data/types';
+import { fetchPublished, supabaseEnabled } from '../services/supabase';
 import { distanceKm } from './geo';
 
 export const travel = travelRaw as unknown as TravelData;
-export const partners = partnersRaw as Partner[];
+export let partners = partnersRaw as Partner[];
+
+/** Hamkorlarni Supabase'dan yuklaydi (admin panelda qo'shiladi); bo'sh yoki xato bo'lsa — partners.json */
+export async function loadPartners(): Promise<void> {
+  if (!supabaseEnabled) return;
+  try {
+    const rows = await fetchPublished<Partner>('partners');
+    if (rows.length > 0) partners = rows;
+  } catch {
+    /* partners.json qoladi */
+  }
+}
 
 export interface Range {
   min: number;

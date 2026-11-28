@@ -1,3 +1,4 @@
+import { fetchPublished, supabaseEnabled } from '../services/supabase';
 import type { Place } from './types';
 
 /**
@@ -29,8 +30,24 @@ export function httpSource(url: string): PlacesSource {
   };
 }
 
+/**
+ * Supabase manbai (admin panelda tahrirlanadigan joylar). Baza bo'sh bo'lsa yoki javob bermasa —
+ * statik places.json ishlatiladi, shuning uchun sayt hech qachon bo'sh qolmaydi.
+ */
+export const supabaseSource: PlacesSource = {
+  async getAll() {
+    try {
+      const rows = await fetchPublished<Place>('places');
+      if (rows.length > 0) return rows;
+    } catch (e) {
+      console.warn('Supabase mavjud emas, places.json ishlatiladi', e);
+    }
+    return jsonSource.getAll();
+  },
+};
+
 const apiUrl = import.meta.env.VITE_PLACES_API_URL as string | undefined;
-export const placesSource: PlacesSource = apiUrl ? httpSource(apiUrl) : jsonSource;
+export const placesSource: PlacesSource = apiUrl ? httpSource(apiUrl) : supabaseEnabled ? supabaseSource : jsonSource;
 
 let cache: Promise<Place[]> | null = null;
 export function loadPlaces(): Promise<Place[]> {

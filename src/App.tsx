@@ -26,6 +26,7 @@ import { activeFilterCount, applyFilters, EMPTY_FILTERS, type FilterState } from
 import { guessHome, type LatLng } from './lib/geo';
 import { Icon, type IconName } from './lib/icons';
 import { useUsdRate } from './services/currency';
+import { loadPartners } from './lib/tripCost';
 import { formatYears } from './lib/timeline';
 import { speakAsync, speechSupported, stopSpeaking } from './lib/speak';
 import type { GlobeArc } from './components/Globe';
@@ -89,6 +90,8 @@ export default function App() {
   const lastProgress = useRef(0);
 
   useEffect(() => {
+    // Parallel: hamkorlar joy paneli ochilgunicha (samolyot uchib bo'lguncha) yuklanib ulguradi
+    loadPartners();
     loadPlaces().then(setPlaces).catch(() => setLoadError(true));
   }, []);
 

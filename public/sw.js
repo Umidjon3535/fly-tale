@@ -5,7 +5,7 @@
  *  - boshqa so'rovlar (Wikimedia, shriftlar, dev server): o'zgarishsiz internetdan.
  * Yangi versiya chiqarganda CACHE nomini o'zgartiring.
  */
-const CACHE = 'flytale-v2';
+const CACHE = 'flytale-v3';
 const PRECACHE = ['/', '/manifest.webmanifest', '/favicon.svg', '/logo.svg', '/icon-192.png', '/icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -30,7 +30,12 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
 
+  // Admin panel — har doim to'g'ridan-to'g'ri internetdan, keshlanmaydi
+  if (url.pathname.startsWith('/admin')) return;
+
   if (req.mode === 'navigate') {
+    // Faqat bosh sahifa keshlanadi (oflayn rejim uchun); ?place= kabi parametrlar ham shu sahifa
+    if (url.pathname !== '/' && url.pathname !== '/index.html') return;
     event.respondWith(
       fetch(req)
         .then((res) => {

@@ -177,6 +177,11 @@ Fayllar: `public/manifest.webmanifest`, `public/sw.js` (Service Worker), `src/li
 - **HTTPS majburiy:** ilova faqat `https://` saytda (va `localhost`da) o'rnatiladi. Vercel va Netlify HTTPS'ni avtomatik beradi.
 - **Yangi versiya chiqarganda** `public/sw.js` ichidagi `CACHE` nomini o'zgartiring (`flytale-v2`, …), aks holda eski fayllar keshda qolishi mumkin.
 
+## Admin panel (Supabase)
+
+`/admin` sahifasida joylar va hamkor turoperatorlarni kodsiz qo'shish va tahrirlash mumkin. Batafsil: [docs/ROADMAP.md](docs/ROADMAP.md) (8-modul).
+Lokal ishlatish uchun `.env.local` ga `VITE_SUPABASE_URL` va `VITE_SUPABASE_KEY` yozing (`.env.example` ga qarang).
+
 ## Bazaga o'tish
 
 Komponentlar ma'lumotni faqat `loadPlaces()` orqali oladi (`src/data/placesRepository.ts`).

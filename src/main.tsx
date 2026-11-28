@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
@@ -11,6 +12,8 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <I18nProvider>
       <App />
+      {/* Vercel Web Analytics: Vercel panelida Analytics yoqilgandagina ma'lumot yig'adi (cookie'siz) */}
+      <Analytics />
     </I18nProvider>
   </StrictMode>,
 );

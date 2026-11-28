@@ -60,6 +60,23 @@ describe('Open Graph middleware', () => {
     expect(await middleware(new Request('https://fly-tale.vercel.app/?place=registan'))).toBeUndefined();
   });
 
+  it('places.json da yo‘q joy Supabase’dan olinadi', async () => {
+    vi.stubEnv('VITE_SUPABASE_URL', 'https://db.example');
+    vi.stubEnv('VITE_SUPABASE_KEY', 'sb_publishable_test');
+    vi.stubGlobal('fetch', async (input) => {
+      const u = String(input);
+      if (u.endsWith('/index.html')) return new Response(INDEX);
+      if (u.startsWith('https://db.example/rest/v1/places')) {
+        expect(u).toContain('id=eq.yangi-joy');
+        return Response.json([{ data: { id: 'yangi-joy', name: { uz: 'Yangi joy', ru: 'Новое', en: 'New' }, short: { uz: 'Tavsif', ru: 'Описание', en: 'Desc' }, wikimediaQuery: 'x' } }]);
+      }
+      return Response.json({});
+    });
+    const html = await (await middleware(new Request('https://fly-tale.vercel.app/?place=yangi-joy'))).text();
+    expect(html).toContain('<title>Yangi joy — FlyTale</title>');
+    vi.unstubAllEnvs();
+  });
+
   it('matndagi qo‘shtirnoq va < belgilar ekranlanadi', async () => {
     mockFetch();
     const html = await (await middleware(new Request('https://fly-tale.vercel.app/?place=chor-minor&lang=en'))).text();

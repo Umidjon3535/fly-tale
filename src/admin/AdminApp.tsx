@@ -1,0 +1,293 @@
+import type { Session } from '@supabase/supabase-js';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { countryFlag } from '../data/countries';
+import type { Partner, Place } from '../data/types';
+import { supabaseEnabled } from '../services/supabase';
+import { supabase } from './client';
+import { inputCls } from './Fields';
+import { PartnerEditor } from './PartnerEditor';
+import { PlaceEditor } from './PlaceEditor';
+import { emptyPartner, emptyPlace } from './validate';
+
+interface Row<T> {
+  id: string;
+  data: T;
+  published: boolean;
+  updated_at: string;
+}
+type Tab = 'places' | 'partners';
+type Editing<T> = { row: Row<T> | null; isNew: boolean } | null;
+
+export function AdminApp() {
+  const [session, setSession] = useState<Session | null | undefined>(undefined);
+  const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setSession(data.session));
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (!session) {
+      setIsAdmin(null);
+      return;
+    }
+    supabase
+      .from('admins')
+      .select('user_id')
+      .eq('user_id', session.user.id)
+      .maybeSingle()
+      .then(({ data }) => setIsAdmin(!!data));
+  }, [session]);
+
+  if (!supabaseEnabled) return <Center>Supabase sozlanmagan: VITE_SUPABASE_URL va VITE_SUPABASE_KEY kerak.</Center>;
+  if (session === undefined) return <Center>Yuklanmoqda…</Center>;
+  if (!session) return <Login />;
+  if (isAdmin === null) return <Center>Ruxsat tekshirilmoqda…</Center>;
+  if (!isAdmin)
+    return (
+      <Center>
+        <p>
+          <b>{session.user.email}</b> admin emas.
+        </p>
+        <p className="mt-2 text-sm text-white/60">Loyiha egasi sizni admins jadvaliga qo‘shishi kerak. Foydalanuvchi ID: <code className="select-all">{session.user.id}</code></p>
+        <button type="button" onClick={() => supabase.auth.signOut()} className="action-btn mt-4">Chiqish</button>
+      </Center>
+    );
+  return <Dashboard email={session.user.email ?? ''} />;
+}
+
+function Center({ children }: { children: React.ReactNode }) {
+  return <div className="grid min-h-dvh place-items-center p-6 text-center text-white/85"><div>{children}</div></div>;
+}
+
+function Login() {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    const { error: err } = await supabase.auth.signInWithPassword({ email, password });
+    setBusy(false);
+    if (err) setError(err.message === 'Invalid login credentials' ? 'Email yoki parol noto‘g‘ri' : err.message);
+  };
+
+  return (
+    <div className="grid min-h-dvh place-items-center p-4">
+      <form onSubmit={submit} className="glass-strong w-full max-w-sm space-y-3 rounded-3xl p-6">
+        <h1 className="font-display text-xl">
+          <span className="text-white">Fly</span>
+          <span className="text-gradient">Tale</span> <span className="text-white/60">· admin</span>
+        </h1>
+        <input type="email" required autoComplete="username" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} />
+        <input type="password" required autoComplete="current-password" placeholder="Parol" value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} />
+        {error && <p className="text-sm text-red-300">{error}</p>}
+        <button type="submit" disabled={busy} className="btn-primary w-full">{busy ? 'Kirilmoqda…' : 'Kirish'}</button>
+        <p className="text-[11px] text-white/45">Admin hisobi Supabase panelida yaratiladi (Authentication → Users → Add user).</p>
+      </form>
+    </div>
+  );
+}
+
+function Dashboard({ email }: { email: string }) {
+  const [tab, setTab] = useState<Tab>('places');
+  const [places, setPlaces] = useState<Row<Place>[] | null>(null);
+  const [partners, setPartners] = useState<Row<Partner>[] | null>(null);
+  const [editPlace, setEditPlace] = useState<Editing<Place>>(null);
+  const [editPartner, setEditPartner] = useState<Editing<Partner>>(null);
+  const [query, setQuery] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const flash = (ok: boolean, text: string) => {
+    setMessage({ ok, text });
+    window.setTimeout(() => setMessage(null), 4000);
+  };
+
+  const reload = useCallback(async () => {
+    const [pl, pa] = await Promise.all([
+      supabase.from('places').select('id,data,published,updated_at').order('id'),
+      supabase.from('partners').select('id,data,published,updated_at').order('id'),
+    ]);
+    if (pl.error || pa.error) flash(false, (pl.error ?? pa.error)!.message);
+    setPlaces((pl.data as Row<Place>[]) ?? []);
+    setPartners((pa.data as Row<Partner>[]) ?? []);
+  }, []);
+
+  useEffect(() => {
+    reload();
+  }, [reload]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!places) return [];
+    if (!q) return places;
+    return places.filter((r) => r.id.includes(q) || Object.values(r.data.name).some((n) => n.toLowerCase().includes(q)) || r.data.country.toLowerCase() === q);
+  }, [places, query]);
+
+  const savePlace = async (p: Place, published: boolean, isNew: boolean) => {
+    setSaving(true);
+    const { error } = isNew
+      ? await supabase.from('places').insert({ id: p.id, data: p, published })
+      : await supabase.from('places').update({ data: p, published }).eq('id', p.id);
+    setSaving(false);
+    if (error) return flash(false, error.code === '23505' ? `"${p.id}" ID band — boshqasini tanlang` : error.message);
+    flash(true, `«${p.name.uz}» saqlandi`);
+    setEditPlace(null);
+    reload();
+  };
+
+  const savePartner = async (p: Partner, published: boolean, isNew: boolean) => {
+    setSaving(true);
+    const { error } = isNew
+      ? await supabase.from('partners').insert({ id: p.id, data: p, published })
+      : await supabase.from('partners').update({ data: p, published }).eq('id', p.id);
+    setSaving(false);
+    if (error) return flash(false, error.code === '23505' ? `"${p.id}" ID band` : error.message);
+    flash(true, `«${p.name}» saqlandi`);
+    setEditPartner(null);
+    reload();
+  };
+
+  const remove = async (table: Tab, id: string, label: string) => {
+    if (!window.confirm(`«${label}» butunlay o‘chirilsinmi? Buni qaytarib bo‘lmaydi.`)) return;
+    const { error } = await supabase.from(table).delete().eq('id', id);
+    if (error) return flash(false, error.message);
+    flash(true, `«${label}» o‘chirildi`);
+    setEditPlace(null);
+    setEditPartner(null);
+    reload();
+  };
+
+  /** places.json va partners.json dagi yozuvlarni bazaga ko'chirish. Bazada bor yozuvlarga tegmaydi. */
+  const importJson = async () => {
+    const [{ default: jsonPlaces }, { default: jsonPartners }] = await Promise.all([import('../data/places.json'), import('../data/partners.json')]);
+    const have = new Set(places?.map((r) => r.id));
+    const missing = (jsonPlaces as unknown as Place[]).filter((p) => !have.has(p.id));
+    const havePartners = new Set(partners?.map((r) => r.id));
+    const missingPartners = (jsonPartners as Partner[]).filter((p) => !havePartners.has(p.id));
+    if (missing.length + missingPartners.length === 0) return flash(true, 'Hammasi allaqachon bazada');
+    if (!window.confirm(`places.json dan ${missing.length} ta joy va ${missingPartners.length} ta hamkor bazaga qo‘shilsinmi? Bazadagi mavjud yozuvlar o‘zgarmaydi.`)) return;
+    setSaving(true);
+    const r1 = missing.length ? await supabase.from('places').insert(missing.map((p) => ({ id: p.id, data: p, published: true }))) : { error: null };
+    const r2 = missingPartners.length ? await supabase.from('partners').insert(missingPartners.map((p) => ({ id: p.id, data: p, published: true }))) : { error: null };
+    setSaving(false);
+    const err = r1.error ?? r2.error;
+    if (err) flash(false, err.message);
+    else flash(true, `${missing.length} ta joy va ${missingPartners.length} ta hamkor qo‘shildi`);
+    reload();
+  };
+
+  const editing = tab === 'places' ? editPlace : editPartner;
+
+  return (
+    <div className="mx-auto max-w-6xl p-4 md:p-6">
+      <header className="mb-4 flex flex-wrap items-center gap-3">
+        <h1 className="font-display text-xl">
+          <span className="text-white">Fly</span>
+          <span className="text-gradient">Tale</span> <span className="text-white/60">· admin</span>
+        </h1>
+        <nav className="flex gap-1 rounded-xl border border-white/15 p-1">
+          {(['places', 'partners'] as Tab[]).map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => {
+                setTab(t);
+                setEditPlace(null);
+                setEditPartner(null);
+              }}
+              className={`rounded-lg px-3 py-1.5 text-sm font-semibold ${tab === t ? 'bg-lojuvard text-white' : 'text-white/70 hover:text-white'}`}
+            >
+              {t === 'places' ? `Joylar (${places?.length ?? '…'})` : `Hamkorlar (${partners?.length ?? '…'})`}
+            </button>
+          ))}
+        </nav>
+        <span className="ml-auto text-xs text-white/50">{email}</span>
+        <a href="/" className="action-btn">Sayt ↗</a>
+        <button type="button" onClick={() => supabase.auth.signOut()} className="action-btn">Chiqish</button>
+      </header>
+
+      {message && (
+        <p role="status" className={`mb-4 rounded-xl px-4 py-2 text-sm ${message.ok ? 'bg-[#5fd38d]/15 text-[#a8f0c4]' : 'bg-red-400/15 text-red-200'}`}>
+          {message.text}
+        </p>
+      )}
+
+      {editing ? (
+        tab === 'places' && editPlace ? (
+          <PlaceEditor
+            key={editPlace.row?.id ?? 'new'}
+            initial={editPlace.row?.data ?? emptyPlace()}
+            initialPublished={editPlace.row?.published ?? true}
+            isNew={editPlace.isNew}
+            saving={saving}
+            onSave={(p, pub) => savePlace(p, pub, editPlace.isNew)}
+            onDelete={editPlace.row ? () => remove('places', editPlace.row!.id, editPlace.row!.data.name.uz) : undefined}
+            onCancel={() => setEditPlace(null)}
+          />
+        ) : editPartner ? (
+          <PartnerEditor
+            key={editPartner.row?.id ?? 'new'}
+            initial={editPartner.row?.data ?? emptyPartner()}
+            initialPublished={editPartner.row?.published ?? true}
+            isNew={editPartner.isNew}
+            saving={saving}
+            onSave={(p, pub) => savePartner(p, pub, editPartner.isNew)}
+            onDelete={editPartner.row ? () => remove('partners', editPartner.row!.id, editPartner.row!.data.name) : undefined}
+            onCancel={() => setEditPartner(null)}
+          />
+        ) : null
+      ) : tab === 'places' ? (
+        <section className="space-y-3">
+          <div className="flex flex-wrap gap-2">
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Qidirish: nomi, ID yoki mamlakat kodi" className={inputCls + ' max-w-sm'} />
+            <button type="button" onClick={() => setEditPlace({ row: null, isNew: true })} className="btn-primary">+ Yangi joy</button>
+            <button type="button" onClick={importJson} disabled={saving || !places} className="action-btn">places.json dan import</button>
+          </div>
+          {places && places.length === 0 && (
+            <p className="rounded-xl border border-dashed border-white/20 p-4 text-sm text-white/70">
+              Baza bo‘sh — sayt hozir places.json dan ishlayapti. «places.json dan import» tugmasini bir marta bosing, keyin joylarni shu yerda tahrirlaysiz.
+            </p>
+          )}
+          <ul className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/10">
+            {filtered.map((r) => (
+              <li key={r.id}>
+                <button type="button" onClick={() => setEditPlace({ row: r, isNew: false })} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-white/[0.05]">
+                  <span aria-hidden="true">{countryFlag(r.data.country)}</span>
+                  <span className="min-w-0 flex-1 truncate">
+                    <span className="font-semibold text-white">{r.data.name.uz}</span> <span className="text-xs text-white/45">{r.id}</span>
+                  </span>
+                  {!r.published && <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-white/60">yashirin</span>}
+                  <span className="text-[11px] text-white/40">{new Date(r.updated_at).toLocaleDateString('uz-UZ')}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : (
+        <section className="space-y-3">
+          <button type="button" onClick={() => setEditPartner({ row: null, isNew: true })} className="btn-primary">+ Yangi hamkor</button>
+          {partners && partners.length === 0 && <p className="text-sm text-white/60">Hali hamkor yo‘q.</p>}
+          <ul className="divide-y divide-white/[0.07] overflow-hidden rounded-2xl border border-white/10">
+            {partners?.map((r) => (
+              <li key={r.id}>
+                <button type="button" onClick={() => setEditPartner({ row: r, isNew: false })} className="flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-white/[0.05]">
+                  <span className="min-w-0 flex-1 truncate font-semibold text-white">{r.data.name}</span>
+                  <span className="text-xs text-white/50">{r.data.countries.join(', ')}</span>
+                  {r.data.verified && <span className="rounded-full bg-turquoise/20 px-2 py-0.5 text-[10px] text-turquoise">✓</span>}
+                  {!r.published && <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-white/60">yashirin</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}

@@ -7,6 +7,8 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 2200,
     rollupOptions: {
+      // Ikki sahifa: asosiy sayt va admin panel (/admin)
+      input: { main: 'index.html', admin: 'admin.html' },
       output: {
         manualChunks(id) {
           if (id.includes('node_modules/three') || id.includes('globe')) return 'globe';
