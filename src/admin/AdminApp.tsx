@@ -97,14 +97,28 @@ function Login() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [unconfirmed, setUnconfirmed] = useState(false);
+  const [info, setInfo] = useState<string | null>(null);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setBusy(true);
     setError(null);
+    setInfo(null);
     const { error: err } = await supabase.auth.signInWithPassword({ email, password });
     setBusy(false);
-    if (err) setError(err.message === 'Invalid login credentials' ? 'Email yoki parol noto‘g‘ri' : err.message);
+    const notConfirmed = err?.code === 'email_not_confirmed' || /not confirmed/i.test(err?.message ?? '');
+    setUnconfirmed(notConfirmed);
+    if (!err) return;
+    if (notConfirmed) setError('Email hali tasdiqlanmagan. Pochtangizdagi Supabase xatidagi «Confirm your mail» havolasini bosing, keyin qayta kiring.');
+    else if (err.message === 'Invalid login credentials') setError('Email yoki parol noto‘g‘ri');
+    else setError(err.message);
+  };
+
+  const resend = async () => {
+    const { error: err } = await supabase.auth.resend({ type: 'signup', email });
+    if (err) setError(err.message);
+    else setInfo('Tasdiqlash xati qayta yuborildi — pochtangizni (Spam bo‘limini ham) tekshiring.');
   };
 
   return (
@@ -117,7 +131,11 @@ function Login() {
         <input type="email" required autoComplete="username" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} />
         <input type="password" required autoComplete="current-password" placeholder="Parol" value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} />
         {error && <p className="text-sm text-red-300">{error}</p>}
+        {info && <p className="text-sm text-[#a8f0c4]">{info}</p>}
         <button type="submit" disabled={busy} className="btn-primary w-full">{busy ? 'Kirilmoqda…' : 'Kirish'}</button>
+        {unconfirmed && (
+          <button type="button" onClick={resend} className="action-btn w-full justify-center">Tasdiqlash xatini qayta yuborish</button>
+        )}
         <p className="text-[11px] text-white/45">Admin hisobi Supabase panelida yaratiladi (Authentication → Users → Add user).</p>
       </form>
     </div>
@@ -133,6 +151,7 @@ function Dashboard({ email }: { email: string }) {
   const [query, setQuery] = useState('');
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [pwOpen, setPwOpen] = useState(false);
 
   const flash = (ok: boolean, text: string) => {
     setMessage({ ok, text });
@@ -240,8 +259,11 @@ function Dashboard({ email }: { email: string }) {
         </nav>
         <span className="ml-auto text-xs text-white/50">{email}</span>
         <a href="/" className="action-btn">Sayt ↗</a>
+        <button type="button" onClick={() => setPwOpen(!pwOpen)} className="action-btn">Parolni o‘zgartirish</button>
         <button type="button" onClick={() => supabase.auth.signOut()} className="action-btn">Chiqish</button>
       </header>
+
+      {pwOpen && <ChangePassword onDone={(ok, text) => { flash(ok, text); if (ok) setPwOpen(false); }} />}
 
       {message && (
         <p role="status" className={`mb-4 rounded-xl px-4 py-2 text-sm ${message.ok ? 'bg-[#5fd38d]/15 text-[#a8f0c4]' : 'bg-red-400/15 text-red-200'}`}>
@@ -319,5 +341,27 @@ function Dashboard({ email }: { email: string }) {
         </section>
       )}
     </div>
+  );
+}
+
+function ChangePassword({ onDone }: { onDone: (ok: boolean, text: string) => void }) {
+  const [pw, setPw] = useState('');
+  const [pw2, setPw2] = useState('');
+  const [busy, setBusy] = useState(false);
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (pw.length < 8) return onDone(false, 'Parol kamida 8 belgi bo‘lsin');
+    if (pw !== pw2) return onDone(false, 'Parollar bir xil emas');
+    setBusy(true);
+    const { error } = await supabase.auth.updateUser({ password: pw });
+    setBusy(false);
+    onDone(!error, error ? error.message : 'Parol o‘zgartirildi');
+  };
+  return (
+    <form onSubmit={submit} className="mb-4 flex flex-wrap items-end gap-2 rounded-2xl border border-white/10 p-3">
+      <input type="password" autoComplete="new-password" placeholder="Yangi parol (8+ belgi)" value={pw} onChange={(e) => setPw(e.target.value)} className={inputCls + ' max-w-xs'} />
+      <input type="password" autoComplete="new-password" placeholder="Yana bir marta" value={pw2} onChange={(e) => setPw2(e.target.value)} className={inputCls + ' max-w-xs'} />
+      <button type="submit" disabled={busy} className="btn-primary">{busy ? 'Saqlanmoqda…' : 'Saqlash'}</button>
+    </form>
   );
 }
