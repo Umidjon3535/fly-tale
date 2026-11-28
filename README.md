@@ -179,7 +179,7 @@ Fayllar: `public/manifest.webmanifest`, `public/sw.js` (Service Worker), `src/li
 
 ## Admin panel (Supabase)
 
-`/admin` sahifasida joylar va hamkor turoperatorlarni kodsiz qo'shish va tahrirlash mumkin. Batafsil: [docs/ROADMAP.md](docs/ROADMAP.md) (8-modul).
+`/admin` sahifasida joylar va hamkor turoperatorlarni kodsiz qo‘shish va tahrirlash mumkin. Yo‘riqnoma: [docs/ADMIN.md](docs/ADMIN.md).
 Lokal ishlatish uchun `.env.local` ga `VITE_SUPABASE_URL` va `VITE_SUPABASE_KEY` yozing (`.env.example` ga qarang).
 
 ## Bazaga o'tish

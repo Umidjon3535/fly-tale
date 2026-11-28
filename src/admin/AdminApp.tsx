@@ -2,7 +2,7 @@ import type { Session } from '@supabase/supabase-js';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { countryFlag } from '../data/countries';
 import type { Partner, Place } from '../data/types';
-import { supabaseEnabled } from '../services/supabase';
+import { SUPABASE_URL, supabaseEnabled } from '../services/supabase';
 import { supabase } from './client';
 import { inputCls } from './Fields';
 import { PartnerEditor } from './PartnerEditor';
@@ -45,17 +45,47 @@ export function AdminApp() {
   if (session === undefined) return <Center>Yuklanmoqda…</Center>;
   if (!session) return <Login />;
   if (isAdmin === null) return <Center>Ruxsat tekshirilmoqda…</Center>;
-  if (!isAdmin)
-    return (
-      <Center>
-        <p>
-          <b>{session.user.email}</b> admin emas.
-        </p>
-        <p className="mt-2 text-sm text-white/60">Loyiha egasi sizni admins jadvaliga qo‘shishi kerak. Foydalanuvchi ID: <code className="select-all">{session.user.id}</code></p>
-        <button type="button" onClick={() => supabase.auth.signOut()} className="action-btn mt-4">Chiqish</button>
-      </Center>
-    );
+  if (!isAdmin) return <NotAdmin email={session.user.email ?? ''} userId={session.user.id} />;
   return <Dashboard email={session.user.email ?? ''} />;
+}
+
+/** Kirgan, lekin hali admin emas: loyiha egasi uchun tayyor SQL va Supabase SQL muharririga havola */
+function NotAdmin({ email, userId }: { email: string; userId: string }) {
+  const [copied, setCopied] = useState(false);
+  const sql = `insert into public.admins (user_id) values ('${userId}');`;
+  const ref = new URL(SUPABASE_URL).hostname.split('.')[0];
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(sql);
+      setCopied(true);
+    } catch {
+      window.prompt('SQL', sql);
+    }
+  };
+  return (
+    <div className="grid min-h-dvh place-items-center p-4">
+      <div className="glass-strong w-full max-w-lg space-y-4 rounded-3xl p-6 text-sm text-white/85">
+        <p>
+          <b>{email}</b> hali admin emas.
+        </p>
+        <p className="text-white/70">Loyiha egasi bo‘lsangiz, o‘zingizni bir marta admin qilib qo‘ying:</p>
+        <ol className="list-decimal space-y-2 pl-5 text-white/75">
+          <li>
+            <a className="font-semibold text-turquoise hover:underline" href={`https://supabase.com/dashboard/project/${ref}/sql/new`} target="_blank" rel="noopener noreferrer">
+              Supabase SQL muharririni oching ↗
+            </a>
+          </li>
+          <li>Quyidagi qatorni nusxalab, u yerga qo‘ying va «Run» tugmasini bosing:</li>
+        </ol>
+        <pre className="overflow-x-auto rounded-xl bg-night-800 p-3 text-xs text-gold-light"><code className="select-all">{sql}</code></pre>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={copy} className="btn-primary">{copied ? 'Nusxalandi ✓' : 'SQL’ni nusxalash'}</button>
+          <button type="button" onClick={() => window.location.reload()} className="action-btn">Qayta tekshirish</button>
+          <button type="button" onClick={() => supabase.auth.signOut()} className="action-btn ml-auto">Chiqish</button>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function Center({ children }: { children: React.ReactNode }) {
